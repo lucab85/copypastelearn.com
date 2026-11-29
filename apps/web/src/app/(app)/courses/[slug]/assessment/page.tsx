@@ -11,10 +11,17 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export const metadata: Metadata = {
-  title: "Final Assessment",
-  robots: { index: false, follow: false },
-};
+// The root layout sets canonical "/" for every route that does not set its own,
+// so these pages were reported as canonicalized to the home page. They stay
+// noindex; give each a canonical that points to itself.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  return {
+    title: "Final Assessment",
+    robots: { index: false, follow: false },
+    alternates: { canonical: `/courses/${slug}/assessment` },
+  };
+}
 
 export default async function AssessmentPage({ params }: Props) {
   const { slug } = await params;
