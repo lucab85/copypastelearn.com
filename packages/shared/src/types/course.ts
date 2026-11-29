@@ -14,7 +14,7 @@ export interface CourseListItem {
   userProgress?: { percentComplete: number } | null;
   /** Catalog track; null or absent = "More courses". */
   track?: CourseTrack | null;
-  /** Total video time in minutes (Course.estimatedDuration). */
+  /** Total video time in minutes: the sum of the published lessons, or Course.estimatedDuration when they have no duration. */
   durationMinutes?: number | null;
   /** ISO date of the last content update (Course.contentUpdatedAt). */
   updatedAt?: string | null;

@@ -95,7 +95,7 @@ CMD ["mlflow", "models", "serve", "-m", "./model", "--port", "8080", "--host", "
 
 ## From Docker to Kubernetes
 
-Once your model is containerized, deploying to Kubernetes with KServe is straightforward. Learn the complete workflow in our [MLflow for Kubernetes course](/courses).
+Once your model is containerized, deploying to Kubernetes with KServe is straightforward. Learn the complete workflow in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops).
 
 ---
 

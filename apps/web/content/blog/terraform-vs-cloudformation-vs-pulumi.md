@@ -79,7 +79,7 @@ Choosing an IaC tool is a critical decision. Here's how the top three compare:
 
 For most teams, **Terraform is the safest bet** — it's cloud-agnostic, has the largest community, and the most job demand.
 
-Learn Terraform from scratch in our [Terraform for Beginners course](/courses).
+Learn Terraform from scratch in our [Terraform for Beginners course](/courses/terraform-beginners).
 
 ---
 

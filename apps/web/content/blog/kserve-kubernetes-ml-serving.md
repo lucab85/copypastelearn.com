@@ -124,7 +124,7 @@ kubectl logs -l serving.kserve.io/inferenceservice=wine-quality-model
 
 ## Learn More
 
-Get hands-on experience deploying models with KServe in our [MLflow for Kubernetes course](/courses) — from training to production inference.
+Get hands-on experience deploying models with KServe in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops) — from training to production inference.
 
 ---
 

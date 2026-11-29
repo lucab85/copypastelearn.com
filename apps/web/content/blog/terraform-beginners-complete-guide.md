@@ -75,7 +75,7 @@ terraform destroy   # Tear everything down
 
 ## Next Steps
 
-This is just the beginning. Our [Terraform for Beginners course](/courses) covers HCL, state management, modules, security, and real AWS deployments hands-on.
+This is just the beginning. Our [Terraform for Beginners course](/courses/terraform-beginners) covers HCL, state management, modules, security, and real AWS deployments hands-on.
 
 ---
 

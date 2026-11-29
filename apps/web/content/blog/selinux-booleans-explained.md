@@ -77,7 +77,7 @@ setsebool -P httpd_can_network_connect on
 4. Enable with `setsebool -P boolean_name on`
 5. Verify the service works
 
-Learn to use booleans in our [SELinux for System Admins course](/courses).
+Learn to use booleans in our [SELinux for System Admins course](/courses/selinux-system-admins).
 
 ---
 

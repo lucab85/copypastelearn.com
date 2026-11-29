@@ -72,7 +72,7 @@ chcon -t httpd_sys_rw_content_t -R /srv/webroot
 
 Only label directories that need writes.
 
-Practice this in our [SELinux for System Admins course](/courses).
+Practice this in our [SELinux for System Admins course](/courses/selinux-system-admins).
 
 ---
 

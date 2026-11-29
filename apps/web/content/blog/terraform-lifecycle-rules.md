@@ -114,7 +114,7 @@ resource "aws_instance" "web" {
 
 ## Learn More
 
-Master lifecycle rules with hands-on exercises in our [Terraform for Beginners course](/courses).
+Master lifecycle rules with hands-on exercises in our [Terraform for Beginners course](/courses/terraform-beginners).
 
 ---
 

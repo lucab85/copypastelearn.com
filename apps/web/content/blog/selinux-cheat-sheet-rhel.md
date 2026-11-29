@@ -102,7 +102,7 @@ dnf install policycoreutils policycoreutils-python-utils setools-console setroub
 - Disabling SELinux entirely
 - Labeling entire webroots as `rw`
 
-Bookmark this and practice in our [SELinux for System Admins course](/courses).
+Bookmark this and practice in our [SELinux for System Admins course](/courses/selinux-system-admins).
 
 ---
 

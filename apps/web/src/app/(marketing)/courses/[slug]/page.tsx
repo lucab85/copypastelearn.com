@@ -23,6 +23,8 @@ import { proPitch } from "@/lib/pro-pitch";
 import { launchOfferActive } from "@/lib/launch-offer";
 import { ProPitchLines } from "@/components/course/pro-pitch";
 import { TrackedLink } from "@/components/analytics/tracked-link";
+import { courseSeo } from "@/lib/course-seo";
+import { brandedTitle } from "@/lib/seo";
 
 // Per-request memoization so generateMetadata + the page body share one DB call.
 const loadCourse = cache(getCourse);
@@ -52,13 +54,19 @@ export async function generateMetadata({
         ? course.thumbnailUrl
         : `${siteUrl}${course.thumbnailUrl}`
       : null;
+  // Search-result wording for the courses that have it: src/lib/course-seo.ts.
+  const seo = courseSeo(slug);
+  const defaultTitle =
+    brandedTitleLength > 60 ? { absolute: course.title } : course.title;
   return {
-    title: brandedTitleLength > 60 ? { absolute: course.title } : course.title,
-    description: course.description
-      ? course.description.length > 160
-        ? course.description.slice(0, 157) + "..."
-        : course.description
-      : undefined,
+    title: seo?.title ? brandedTitle(seo.title) : defaultTitle,
+    description: seo?.description
+      ? seo.description
+      : course.description
+        ? course.description.length > 160
+          ? course.description.slice(0, 157) + "..."
+          : course.description
+        : undefined,
     alternates: { canonical: `/courses/${slug}` },
     openGraph: {
       url: `/courses/${slug}`,
@@ -181,10 +189,18 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     })),
   };
 
+  // Extra questions for this course, shown on the page and in the FAQ data.
+  const extraFaq = courseSeo(slug)?.faq ?? [];
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
+      ...extraFaq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
       ...(course.outcomes.length > 0
         ? [
             {
@@ -684,6 +700,21 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
           </div>
         </div>
       </div>
+
+      {/* Questions people search for about this course (src/lib/course-seo.ts) */}
+      {extraFaq.length > 0 && (
+        <section className="mt-16 max-w-2xl border-t pt-10">
+          <h2 className="text-xl font-semibold">Questions about this course</h2>
+          <dl className="mt-4 space-y-6">
+            {extraFaq.map((item) => (
+              <div key={item.question}>
+                <dt className="font-medium">{item.question}</dt>
+                <dd className="mt-1 text-muted-foreground">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* Instructor */}
       <section className="mt-16 max-w-2xl border-t pt-10">

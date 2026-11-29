@@ -6,10 +6,27 @@ category: "DevOps"
 tags: ["Grafana", "Monitoring", "Dashboards", "Prometheus", "observability"]
 excerpt: "Build effective Grafana dashboards. Layout patterns, variable templates, alert integration, and dashboard-as-code with JSON provisioning."
 description: "Build effective Grafana dashboards for monitoring. Layout patterns, template variables, alert integration, and dashboard-as-code."
+seoTitle: "Grafana Best Practices for Dashboards: Layout, PromQL, Code"
+seoDescription: "Grafana best practices in one checklist: top-down layout, stat panels with thresholds, template variables, rate() on counters, units and dashboards in Git."
 author: "Luca Berton"
 ---
 
 A good Grafana dashboard answers questions at a glance. A bad one is a wall of graphs nobody looks at. Here is how to build dashboards people actually use.
+
+## Grafana Best Practices at a Glance
+
+- **One purpose per dashboard**: an overview first, then one dashboard per service and one for infrastructure
+- **Top-down layout**: key numbers in stat panels on the first row, detail and logs below
+- **Thresholds on the key numbers**: green, yellow and red say more than a bare value
+- **Template variables**: one dashboard for every environment and service, not a copy for each
+- **Rates, not raw counters**: wrap counters in `rate()` or `increase()`
+- **Units on every panel**: seconds, bytes, percent
+- **About 15 panels at most**: split larger dashboards
+- **Dashboards in Git**: JSON provisioning or Grafonnet, reviewed like code
+- **Annotations for deployments**: so a change in a graph has a visible cause
+- **Refresh every 30 seconds**: faster only while debugging live
+
+Each point is explained below with the PromQL and the configuration to copy.
 
 ## Dashboard Layout Principles
 
@@ -225,8 +242,8 @@ changes(kube_deployment_status_observed_generation{deployment="my-app"}[5m]) > 0
 
 ## What's Next?
 
-Our **MLflow for Kubernetes MLOps** course covers monitoring ML pipelines with Grafana dashboards. First lesson is free.
--e 
+The course [Know what your homelab is doing (OpenTelemetry on a Mac)](/courses/monitor-homelab-opentelemetry) builds this stack step by step: host metrics with node_exporter, the OpenTelemetry Collector, Prometheus, Grafana dashboards and alerts. The first lesson is free.
+
 ---
 
 **Ready to go deeper?** Explore our [hands-on DevOps courses](/courses) — practical labs covering Docker, Ansible, Terraform, and more.

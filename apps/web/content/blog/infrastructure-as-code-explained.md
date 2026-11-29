@@ -58,7 +58,7 @@ After IaC:
 
 ## Get Started
 
-Learn IaC hands-on with Terraform in our [Terraform for Beginners course](/courses) — from zero to deploying real AWS infrastructure.
+Learn IaC hands-on with Terraform in our [Terraform for Beginners course](/courses/terraform-beginners) — from zero to deploying real AWS infrastructure.
 
 ---
 

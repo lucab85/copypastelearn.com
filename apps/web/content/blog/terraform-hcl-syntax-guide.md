@@ -109,7 +109,7 @@ resource "aws_instance" "web" {
 
 ## Learn More
 
-Master HCL from scratch in our [Terraform for Beginners course](/courses) — practical exercises with real AWS infrastructure.
+Master HCL from scratch in our [Terraform for Beginners course](/courses/terraform-beginners) — practical exercises with real AWS infrastructure.
 
 ---
 

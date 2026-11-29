@@ -92,7 +92,7 @@ Pick Rocky if you want the closest RHEL rebuild. Pick AlmaLinux if ABI compatibi
 
 The CentOS situation created two solid alternatives. Competition between Rocky and AlmaLinux has been good for the ecosystem — both are well-maintained, well-supported, and production-ready. You can't go wrong with either.
 
-Learn to automate RHEL-family servers with [our Ansible course](/courses) — hands-on labs included.
+Learn to automate RHEL-family servers with [our Ansible course](/courses/ansible-quickstart) — hands-on labs included.
 
 ---
 

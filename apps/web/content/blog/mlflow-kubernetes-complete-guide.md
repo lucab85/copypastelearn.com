@@ -35,7 +35,7 @@ The typical ML journey looks like this:
 
 ## What You'll Learn
 
-In our [MLflow for Kubernetes course](/courses), you'll build this pipeline hands-on:
+In our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops), you'll build this pipeline hands-on:
 
 - Set up MLflow with MLServer support
 - Create a local Kubernetes cluster with Kind
@@ -61,7 +61,7 @@ In our [MLflow for Kubernetes course](/courses), you'll build this pipeline hand
 
 ## Get Started
 
-Ready to bridge the gap between experiments and production? Check out our [MLflow for Kubernetes course](/courses) for hands-on, step-by-step training.
+Ready to bridge the gap between experiments and production? Check out our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops) for hands-on, step-by-step training.
 
 ---
 

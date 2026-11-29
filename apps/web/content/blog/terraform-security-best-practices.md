@@ -118,7 +118,7 @@ repos:
 
 ## Learn More
 
-Implement production security practices in our [Terraform for Beginners course](/courses).
+Implement production security practices in our [Terraform for Beginners course](/courses/terraform-beginners).
 
 ---
 

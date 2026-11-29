@@ -95,7 +95,7 @@ The MLflow UI lets you:
 
 ## From Tracking to Deployment
 
-Once you've found your best model, the next step is deploying it. Learn the complete pipeline — from experiment tracking to Kubernetes deployment — in our [MLflow for Kubernetes course](/courses).
+Once you've found your best model, the next step is deploying it. Learn the complete pipeline — from experiment tracking to Kubernetes deployment — in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops).
 
 ---
 

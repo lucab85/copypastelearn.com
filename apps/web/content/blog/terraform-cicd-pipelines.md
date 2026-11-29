@@ -114,7 +114,7 @@ jobs:
 
 ## Learn More
 
-Build production CI/CD workflows for Terraform in our [Terraform for Beginners course](/courses).
+Build production CI/CD workflows for Terraform in our [Terraform for Beginners course](/courses/terraform-beginners).
 
 ---
 

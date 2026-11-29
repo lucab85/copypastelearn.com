@@ -12,6 +12,7 @@ import { ShareButtons } from "@/components/blog/share-buttons";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { brandedTitle } from "@/lib/seo";
 import { COPYPASTELEARN, authorEntity } from "@/lib/entities";
+import { offerForPost, freeLessonHref, type BlogOffer } from "@/lib/blog-offers";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -183,7 +184,50 @@ function inlineFormat(text: string): string {
 
 /* ─── Mid-article promo cards ──────────────────── */
 
-function MidArticlePromo({ variant }: { variant: "courses" | "newsletter" | "pricing" }) {
+function MidArticlePromo({
+  variant,
+  offer,
+}: {
+  variant: "courses" | "newsletter" | "pricing";
+  offer?: BlogOffer | null;
+}) {
+  // A course on the post's own subject: link straight to its free first lesson.
+  if (variant === "courses" && offer?.course) {
+    const course = offer.course;
+    return (
+      <div className="my-10 rounded-xl border border-zinc-800 bg-gradient-to-br from-blue-950/40 to-zinc-900 p-6 sm:p-8">
+        <div className="flex items-start gap-3 mb-3">
+          <BookOpen className="mt-0.5 h-5 w-5 text-blue-400 shrink-0" />
+          <div className="text-xs font-semibold text-blue-400">
+            Related course
+          </div>
+        </div>
+        <h3 className="text-lg font-bold text-white mb-2">{course.title}</h3>
+        <p className="text-sm text-zinc-400 mb-4">
+          Video lessons on the subject of this article. The first lesson is free, and you can watch it without an account.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <TrackedLink
+            href={freeLessonHref(course)}
+            ctaText="Start Free Lesson"
+            ctaLocation="blog_mid_article"
+            className="inline-flex items-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
+          >
+            Start the free lesson →
+          </TrackedLink>
+          <TrackedLink
+            href={`/courses/${course.slug}`}
+            ctaText="Course Outline"
+            ctaLocation="blog_mid_article"
+            className="text-sm font-medium text-blue-400 underline underline-offset-2 hover:text-blue-300"
+          >
+            See the course outline
+          </TrackedLink>
+        </div>
+      </div>
+    );
+  }
+
   if (variant === "courses") {
     return (
       <div className="my-10 rounded-xl border border-zinc-800 bg-gradient-to-br from-blue-950/40 to-zinc-900 p-6 sm:p-8">
@@ -417,6 +461,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const tocItems = extractTOC(post.content);
   const relatedPosts = getRelatedPosts(slug, post.category, post.tags);
   const neighborTags = getNeighborTags(post.tags, 8);
+  // The course (and ebook) on this post's subject, when there is one.
+  const offer = offerForPost(post);
   const { html: contentHtml } = renderContent(post.content);
 
   // Split content at promo placeholders to insert React components
@@ -528,7 +574,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <article className="mx-auto max-w-3xl lg:mx-0">
             {/* Render content parts with promos inserted */}
             {contentParts.map((part, i) => {
-              if (part === "courses") return <MidArticlePromo key={`promo-${i}`} variant="courses" />;
+              if (part === "courses") return <MidArticlePromo key={`promo-${i}`} variant="courses" offer={offer} />;
               if (part === "newsletter") return <MidArticlePromo key={`promo-${i}`} variant="newsletter" />;
               if (part === "pricing") return <MidArticlePromo key={`promo-${i}`} variant="pricing" />;
               return (
@@ -545,26 +591,65 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 Ready to learn by doing?
               </h2>
               <p className="mx-auto mt-3 max-w-lg text-zinc-400">
-                Stop reading tutorials — start building. Expert video courses with
-                practical examples you can follow at your own pace.
+                {offer?.course ? (
+                  <>
+                    <Link
+                      href={`/courses/${offer.course.slug}`}
+                      className="font-medium text-zinc-200 underline underline-offset-2 hover:text-white"
+                    >
+                      {offer.course.title}
+                    </Link>{" "}
+                    is the video course on this subject. The first lesson is free,
+                    and you can watch it without an account.
+                  </>
+                ) : (
+                  <>
+                    Stop reading tutorials — start building. Expert video courses with
+                    practical examples you can follow at your own pace.
+                  </>
+                )}
               </p>
+              {/* At most two offers: the matching course (or the catalog) and
+                  the matching ebook (or the plans). */}
               <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-                <TrackedLink
-                  href="/courses"
-                  ctaText="Browse Courses"
-                  ctaLocation="blog_post_bottom"
-                  className="inline-flex items-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
-                >
-                  Browse Courses
-                </TrackedLink>
-                <TrackedLink
-                  href="/pricing"
-                  ctaText="View Pricing"
-                  ctaLocation="blog_post_bottom"
-                  className="inline-flex items-center rounded-lg border border-zinc-700 px-6 py-3 text-sm font-semibold text-zinc-300 hover:bg-zinc-800 transition-colors"
-                >
-                  View Pricing
-                </TrackedLink>
+                {offer?.course ? (
+                  <TrackedLink
+                    href={freeLessonHref(offer.course)}
+                    ctaText="Start Free Lesson"
+                    ctaLocation="blog_post_bottom"
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
+                  >
+                    Start the free lesson
+                  </TrackedLink>
+                ) : (
+                  <TrackedLink
+                    href="/courses"
+                    ctaText="Browse Courses"
+                    ctaLocation="blog_post_bottom"
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
+                  >
+                    Browse Courses
+                  </TrackedLink>
+                )}
+                {offer?.product ? (
+                  <TrackedLink
+                    href={`/products/${offer.product.slug}`}
+                    ctaText="View Ebook"
+                    ctaLocation="blog_post_bottom"
+                    className="inline-flex items-center rounded-lg border border-zinc-700 px-6 py-3 text-sm font-semibold text-zinc-300 hover:bg-zinc-800 transition-colors"
+                  >
+                    Ebook: {offer.product.title}
+                  </TrackedLink>
+                ) : (
+                  <TrackedLink
+                    href="/pricing"
+                    ctaText="View Pricing"
+                    ctaLocation="blog_post_bottom"
+                    className="inline-flex items-center rounded-lg border border-zinc-700 px-6 py-3 text-sm font-semibold text-zinc-300 hover:bg-zinc-800 transition-colors"
+                  >
+                    View Pricing
+                  </TrackedLink>
+                )}
               </div>
             </div>
 
