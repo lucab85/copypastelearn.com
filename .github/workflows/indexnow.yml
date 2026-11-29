@@ -7,16 +7,14 @@ on:
       - 'apps/web/content/blog/**'
       - 'apps/web/src/app/**/page.tsx'
 
-  workflow_dispatch:
-    inputs:
-      urls:
-        description: 'Space-separated URLs to submit (e.g. /blog/my-post /about). Leave empty to submit entire sitemap.'
-        required: false
-        type: string
+
+permissions:
+  contents: read
 
 jobs:
   submit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - name: Wait for Vercel deploy
         if: github.event_name == 'push'
@@ -24,7 +22,7 @@ jobs:
 
       - name: Submit to IndexNow
         run: |
-          URLS='${{ inputs.urls }}'
+          URLS=''
           if [ -z "$URLS" ]; then
             echo "Fetching sitemap..."
             SITEMAP=$(curl -s https://www.copypastelearn.com/sitemap.xml)

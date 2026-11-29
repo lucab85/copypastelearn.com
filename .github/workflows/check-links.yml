@@ -13,21 +13,18 @@ on:
       - 'apps/web/src/app/**'
       - 'apps/web/scripts/check-broken-links.cjs'
 
+permissions:
+  contents: read
+
 jobs:
   check-links:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      - name: Setup project
+        uses: ./.github/actions/setup
 
       - name: Check for broken links
         working-directory: apps/web
