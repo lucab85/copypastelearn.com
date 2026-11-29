@@ -1,44 +1,34 @@
 name: IndexNow Submit
 
+# Vercel's production-success event replaces the fixed two-minute runner wait.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'apps/web/content/blog/**'
-      - 'apps/web/src/app/**/page.tsx'
-
+  deployment_status:
 
 permissions:
   contents: read
 
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
 jobs:
   submit:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment_status.environment == 'Production' &&
+      (github.event.deployment.ref == 'main' || github.event.deployment.ref == 'refs/heads/main' || github.event.deployment.sha == github.event.deployment.ref)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Wait for Vercel deploy
-        if: github.event_name == 'push'
-        run: sleep 120
-
-      - name: Submit to IndexNow
+      - name: Submit live sitemap to IndexNow
+        env:
+          INDEXNOW_SECRET: ${{ secrets.INDEXNOW_SECRET }}
         run: |
-          URLS=''
-          if [ -z "$URLS" ]; then
-            echo "Fetching sitemap..."
-            SITEMAP=$(curl -s https://www.copypastelearn.com/sitemap.xml)
-            URLS=$(echo "$SITEMAP" | grep -oP '(?<=<loc>)[^<]+' | tr '\n' ' ')
-            COUNT=$(echo "$URLS" | wc -w)
-            echo "Found $COUNT URLs in sitemap"
-          fi
-
-          # Convert space-separated URLs to JSON array
-          JSON_URLS=$(echo "$URLS" | tr ' ' '\n' | grep -v '^$' | jq -R . | jq -s .)
-
-          echo "Submitting $(echo "$JSON_URLS" | jq length) URLs to IndexNow..."
-
-          RESPONSE=$(curl -s -X POST https://www.copypastelearn.com/api/indexnow \
-            -H "Authorization: Bearer ${{ secrets.INDEXNOW_SECRET }}" \
-            -H "Content-Type: application/json" \
-            -d "{\"urls\": $JSON_URLS}")
-
-          echo "$RESPONSE" | jq .
+          set -euo pipefail
+          SITEMAP=$(curl -fsSL --max-time 30 https://www.copypastelearn.com/sitemap.xml)
+          JSON_URLS=$(printf '%s\n' "$SITEMAP" | grep -oP '(?<=<loc>)[^<]+' | jq -R . | jq -s 'unique | map(select(startswith("https://www.copypastelearn.com/") or startswith("https://copypastelearn.com/")))')
+          test "$(jq length <<< "$JSON_URLS")" -gt 0
+          echo "Submitting $(jq length <<< "$JSON_URLS") URLs"
+          jq -cn --argjson urls "$JSON_URLS" '{urls:$urls}' | curl -fsS --max-time 45 -X POST https://www.copypastelearn.com/api/indexnow \
+            -H "Authorization: Bearer $INDEXNOW_SECRET" \
+            -H "Content-Type: application/json" --data-binary @- | jq .
