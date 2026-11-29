@@ -77,7 +77,7 @@ ls -Z /srv/webroot/newfile.html
 3. `restorecon -Rv` — apply labels from policy
 4. Verify with `ls -Z`
 
-Build muscle memory for this in our [SELinux for System Admins course](/courses).
+Build muscle memory for this in our [SELinux for System Admins course](/courses/selinux-system-admins).
 
 ---
 

@@ -9,6 +9,7 @@ import type {
   UpcomingCourse,
 } from "@copypastelearn/shared";
 import { freeLessonId } from "@/lib/free-lesson";
+import { catalogDurationMinutes } from "@/lib/course-duration";
 
 /**
  * Public (no-auth) course catalog query, cached for ISR.
@@ -21,6 +22,11 @@ export const getPublicCourses = unstable_cache(
       orderBy: { sortOrder: "asc" },
       include: {
         _count: { select: { lessons: { where: { status: "PUBLISHED" } } } },
+        // For the card's duration: the same lesson data the course page adds up.
+        lessons: {
+          where: { status: "PUBLISHED" },
+          select: { durationSeconds: true },
+        },
       },
     });
 
@@ -34,12 +40,15 @@ export const getPublicCourses = unstable_cache(
       thumbnailUrl: course.thumbnailUrl?.trim() || null,
       userProgress: null,
       track: course.track,
-      durationMinutes: course.estimatedDuration,
+      durationMinutes: catalogDurationMinutes(
+        course.lessons,
+        course.estimatedDuration
+      ),
       updatedAt: course.contentUpdatedAt?.toISOString() ?? null,
       publishedAt: course.publishedAt?.toISOString() ?? null,
     }));
   },
-  ["public-courses-v7"],
+  ["public-courses-v8"],
   { revalidate: 3600, tags: ["courses"] }
 );
 

@@ -94,7 +94,7 @@ output "db_password" {
 
 ## Learn More
 
-Master state management hands-on in our [Terraform for Beginners course](/courses).
+Master state management hands-on in our [Terraform for Beginners course](/courses/terraform-beginners).
 
 ---
 

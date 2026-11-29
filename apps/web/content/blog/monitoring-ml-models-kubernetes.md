@@ -123,7 +123,7 @@ spec:
 
 ## Learn More
 
-Master production monitoring for ML models in our [MLflow for Kubernetes course](/courses).
+Master production monitoring for ML models in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops).
 
 ---
 

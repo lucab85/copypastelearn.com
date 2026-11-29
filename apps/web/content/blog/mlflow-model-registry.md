@@ -116,7 +116,7 @@ client.set_model_version_tag(
 
 ## Integrating with Kubernetes
 
-The Model Registry becomes even more powerful when combined with Kubernetes deployments. Automate the pipeline: register → stage → test → promote → deploy. Learn how in our [MLflow for Kubernetes course](/courses).
+The Model Registry becomes even more powerful when combined with Kubernetes deployments. Automate the pipeline: register → stage → test → promote → deploy. Learn how in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops).
 
 ---
 

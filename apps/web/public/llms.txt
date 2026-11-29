@@ -1,26 +1,56 @@
 # CopyPasteLearn
 
-> CopyPasteLearn is an online academy for IT automation, DevOps, and platform engineering. Hands-on courses with real labs covering Docker, Ansible, Terraform, Kubernetes, MLflow, SELinux, and OpenClaw. Founded by Luca Berton.
+> CopyPasteLearn is an online academy for AI agents, IT automation, DevOps and platform engineering: 35 video courses on Claude Code, MCP, kagent, Kubernetes, Docker, Ansible, Terraform, MLflow, SELinux and a self-hosted AI homelab on a Mac. Founded by Luca Berton.
 
-This site's role: the course pages. Each course combines video lessons with hands-on labs, taught by [Luca Berton](https://lucaberton.com/). The blog supports the courses; Kubernetes how-tos live on Kubernetes Recipes and consulting on Open Empower (see Related sites).
+This site's role: the course pages. Each course is a set of video lessons with examples to follow in your own environment, taught by [Luca Berton](https://lucaberton.com/). Interactive labs are temporarily unavailable. The blog supports the courses; Kubernetes how-tos live on Kubernetes Recipes and consulting on Open Empower (see Related sites).
 
 ## Courses
 
-- [Claude Code Bootcamp: Build Real-World Software with AI](https://www.copypastelearn.com/courses/claude-code-bootcamp): Thirteen hands-on modules that teach you to ship real, tested software with Claude Code.
-- [Claude Code Masterclass: Ship Real Code with AI](https://www.copypastelearn.com/courses/claude-code-masterclass): Use Claude Code like a junior engineer you direct, review and hold accountable.
-- [Docker Fundamentals](https://www.copypastelearn.com/courses/docker-fundamentals): Learn containers, images, volumes, networking, and Docker Compose from scratch.
-- [Node.js REST APIs](https://www.copypastelearn.com/courses/nodejs-rest-apis): Build production REST APIs with Express, TypeScript, and PostgreSQL.
-- [Ansible Automation in 30 Minutes](https://www.copypastelearn.com/courses/ansible-quickstart): Quick-start Ansible for configuration management and automation.
-- [OpenClaw: Your First AI Agent](https://www.copypastelearn.com/courses/openclaw-agent): Deploy and customize an AI agent with OpenClaw — Docker, skills, memory, messaging.
-- [MLflow for Kubernetes MLOps](https://www.copypastelearn.com/courses/mlflow-kubernetes-mlops): End-to-end ML lifecycle on Kubernetes with MLflow, KServe, and monitoring.
-- [Terraform for Beginners](https://www.copypastelearn.com/courses/terraform-beginners): Infrastructure as Code with Terraform — providers, state, modules, CI/CD.
-- [SELinux for System Admins](https://www.copypastelearn.com/courses/selinux-system-admins): Mandatory access control on RHEL/Fedora — contexts, booleans, policies, troubleshooting.
+All 35 published courses. The first lesson of every course is free to watch without an account.
+
+- [Multi-Tenant Kubernetes with Capsule and vCluster](https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster): One Kubernetes cluster per team is expensive, and one cluster for everyone is risky. This course builds the two levels in between on your Mac with kind: tenants made of namespaces with Capsule, and virtual clusters with vCluster, running inside a tenant.
+- [Ansible Automation in 30 Minutes](https://www.copypastelearn.com/courses/ansible-quickstart): A crash course in IT automation with Ansible, designed to give you the essential skills to start automating tasks and managing infrastructure in just 30 minutes.
+- [Docker Fundamentals](https://www.copypastelearn.com/courses/docker-fundamentals): Learn Docker from scratch. Build, ship, and run containers with confidence.
+- [OpenClaw: Your First AI Agent](https://www.copypastelearn.com/courses/openclaw-agent): Deploy OpenClaw locally or on a small VPS, add real tools, create one reusable automation, and apply essential security guardrails.
+- [Kubernetes Control Planes as a Service with Kamaji](https://www.copypastelearn.com/courses/kamaji-hosted-control-planes): When a platform team hands out whole clusters, every control plane usually needs its own machines. Kamaji runs them as pods in a management cluster instead, with their state in a shared datastore, while each tenant's worker nodes join from outside.
+- [MLflow on Kubernetes: ML at Scale](https://www.copypastelearn.com/courses/mlflow-kubernetes-mlops): Build scalable MLOps with MLflow, KServe, Docker, and Kubernetes. Automate deployments, monitor models, and workflows.
+- [Claude Code Masterclass: Ship Real Code with AI](https://www.copypastelearn.com/courses/claude-code-masterclass): Stop treating AI like a magic autocomplete and start using it like a sharp junior engineer who sits next to you — one you direct, review, and hold accountable.
+- [SELinux for System Admins](https://www.copypastelearn.com/courses/selinux-system-admins): Master SELinux on RHEL 9/10. Learn mandatory access control, file contexts, booleans, AVC troubleshooting, and hands-on Apache labs — all with SELinux enforcing.
+- [Build and Secure an MCP Server](https://www.copypastelearn.com/courses/build-and-secure-an-mcp-server): Build a real MCP server in Python with the official SDK, serve it over HTTP, add authentication and hardening, then deploy it to a kagent cluster.
+- [Build Durable AI Agents with Dapr Agents](https://www.copypastelearn.com/courses/build-durable-ai-agents-with-dapr-agents): Agents that survive restarts: workflows, state and pub/sub with Dapr Agents, from the first agent to a multi-agent system.
+- [Talos Linux on Your Mac](https://www.copypastelearn.com/courses/talos-linux-on-your-mac): Talos Linux is built to run Kubernetes and nothing else. There is no shell, no SSH and no package manager: you manage every node through an API with talosctl.
+- [Feature Flags Without Lock-In: OpenFeature in Java](https://www.copypastelearn.com/courses/openfeature-feature-flags-java): A feature flag starts as a glorified conditional and ends as production configuration with a lifecycle. This course builds that lifecycle in Java with OpenFeature, the CNCF standard for feature flags: one evaluation API, a safe default on every call, providers you can swap, evaluation context for targeting, and hooks that send every evaluation to OpenTelemetry.
+- [Observe and Debug AI Agents with OpenTelemetry](https://www.copypastelearn.com/courses/observe-and-debug-ai-agents-with-opentelemetry): Trace every model call and tool call of an agent, read the traces, and find why a run was slow, expensive or wrong.
+- [kagent 1.0: Run AI Agents on Kubernetes](https://www.copypastelearn.com/courses/kagent-ai-agents-on-kubernetes): Install kagent 1.0, build a Kubernetes-native AI agent, give it MCP tools, contain it with egress policies and trace everything it does.
+- [Legacy APIs as MCP Tools Through GraphQL](https://www.copypastelearn.com/courses/legacy-apis-mcp-tools-graphql): Agents will call your services, and most of those services are old REST and SOAP APIs that nobody wants to rewrite.
+- [Run Coding Agents in Production with goose and AGENTS.md](https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md): Install goose, teach it your project's rules with AGENTS.md, then run it the way a team does: recipes, CI, guardrails and a record of what it did.
+- [Local AI on Apple Silicon (Ollama)](https://www.copypastelearn.com/courses/local-ai-on-apple-silicon): You will install Ollama on your Apple Silicon Mac and run models locally. You learn how to choose models that fit your memory and configure the server for security.
+- [Clone your voice locally](https://www.copypastelearn.com/courses/clone-your-voice-locally): You will record a clean reference clip and use MLX to run text-to-speech models on your Mac. You compare three local engines to find the best speed and sound quality for your needs.
+- [Back up and restore a homelab](https://www.copypastelearn.com/courses/backup-and-restore): You will build a reliable backup system for your self-hosted services. You learn to distinguish between data that needs saving and items you can re-download.
+- [Turn a Mac mini into a reproducible homelab server](https://www.copypastelearn.com/courses/reproducible-homelab-server): You will turn an Apple Silicon Mac mini into an always-on home server. You start by planning hardware choices and initializing a Git repository to track your setup steps.
+- [Virtual machines on Apple Silicon](https://www.copypastelearn.com/courses/virtual-machines-on-apple-silicon): You will build a Linux virtual machine on your Apple Silicon Mac using Colima and the Virtualization framework.
+- [Kubernetes on your Mac](https://www.copypastelearn.com/courses/kubernetes-on-your-mac): You will build a multi-node Kubernetes cluster on your Apple Silicon Mac using kind. You start by creating a single-node cluster and then expand it to three nodes using a configuration file.
+- [Know what your homelab is doing (OpenTelemetry on a Mac)](https://www.copypastelearn.com/courses/monitor-homelab-opentelemetry): You will set up OpenTelemetry on your Mac to track host and job metrics. The course covers collecting data from CPU, memory, and disk, as well as custom job metrics.
+- [GenAI Ops on Your Mac: RAG, Guardrails and Evaluations](https://www.copypastelearn.com/courses/genai-ops-on-your-mac): Build a handbook assistant that cites its sources, measure retrieval quality, and add guardrails and evaluations before release.
+- [Spend Fewer Cloud Tokens: Offload Work to a Local Model](https://www.copypastelearn.com/courses/local-ai-offload): Decide which AI tasks to run locally, measure whether the local model is good enough, and reserve cloud calls for work that needs them.
+- [Lessons Learned Building an AI Studio on a Mac](https://www.copypastelearn.com/courses/lessons-learned-building-an-ai-studio): Work through short, practical fixes for the problems that come up when running a self-hosted AI studio on macOS.
+- [Agentic AI on Your Mac: Llama Stack, MCP and Agent Lifecycle](https://www.copypastelearn.com/courses/agentic-ai-on-your-mac): Build a local agent with Llama Stack and MCP, then deploy and update an agent on a Kubernetes cluster.
+- [Node.js REST APIs](https://www.copypastelearn.com/courses/nodejs-rest-apis): Build production-ready REST APIs with Node.js, Express, and TypeScript. From routing to authentication, this course covers the essentials of backend development.
+- [Terraform: Code, Deploy, and Scale](https://www.copypastelearn.com/courses/terraform-beginners): A practical approach for beginners to learn cloud infrastructure with Terraform. Gain foundational understanding of Infrastructure as Code (IaC), proficiency in HashiCorp Configuration Language (HCL), and hands-on skills provisioning AWS infrastructure with Terraform.
+- [MLOps on Your Mac: Experiments, Model Registry and Trust](https://www.copypastelearn.com/courses/mlops-on-your-mac): Follow a model from its first training run through registration, deployment, and monitoring, with checks before promotion.
+- [Claude Code Bootcamp: Build Real-World Software with AI](https://www.copypastelearn.com/courses/claude-code-bootcamp): The complete Claude Code Bootcamp by Luca Berton — thirteen hands-on modules that teach you to ship real, tested software with Claude Code.
+- [Self-host a social media scheduler (Postiz)](https://www.copypastelearn.com/courses/self-host-postiz): You will set up Postiz, an open-source social media scheduler, on your own machine. The course uses Docker Compose to run Postiz, Temporal, Postgres, and Redis together.
+- [A personal AI agent on your Mac with Hermes Agent](https://www.copypastelearn.com/courses/hermes-agent): You will install Hermes Agent and connect it to a local Ollama model. This setup runs entirely on your Mac without per-token costs.
+- [llm-d Distributed Inference Without GPUs](https://www.copypastelearn.com/courses/llm-d-distributed-inference): Use a Kubernetes simulation to observe how llm-d routes, queues, and scales inference requests, then compare the simulator with a GPU serving setup.
+- [Observability for AI Workloads](https://www.copypastelearn.com/courses/observability-for-ai-workloads): Follow a request through a Kubernetes AI service and use traces, metrics, and logs to diagnose model and retrieval problems.
 
 ## Key Pages
 
 - [Homepage](https://www.copypastelearn.com/): Academy overview, course catalog, and enrollment.
 - [All Courses](https://www.copypastelearn.com/courses): Browse all available courses with filters and learning paths.
-- [Pricing](https://www.copypastelearn.com/pricing): Pro subscription plans — monthly (€29/mo) and annual (€290/yr).
+- [Pricing](https://www.copypastelearn.com/pricing): Free: the first lesson of every course, with no account and no card. Pro: every lesson of every course for $29 per month, or $300 per year.
+- [Agentic AI Academy](https://www.copypastelearn.com/academy): The AI agents courses in one place: kagent, MCP servers, goose and AGENTS.md, Dapr Agents and OpenTelemetry for agents.
+- [Shop](https://www.copypastelearn.com/shop): PDF ebooks and templates sold as one-off purchases, separate from the Pro subscription.
 - [About](https://www.copypastelearn.com/about): About Luca Berton — Red Hat Summit and KubeCon EU 2026 speaker, Ansible Pilot author.
 - [AI Platform Engineering](https://www.copypastelearn.com/ai-platform-engineering): 8-session Executive Decision Lab for CTOs, CIOs, and senior architects — vendor-neutral AI strategy, economics, governance, and a board-ready roadmap.
 - [Blog](https://www.copypastelearn.com/blog): 100+ technical articles on DevOps, automation, Linux, and AI tools.

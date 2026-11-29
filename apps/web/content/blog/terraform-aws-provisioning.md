@@ -141,7 +141,7 @@ terraform destroy
 
 ## Learn More
 
-Deploy real AWS infrastructure hands-on in our [Terraform for Beginners course](/courses).
+Deploy real AWS infrastructure hands-on in our [Terraform for Beginners course](/courses/terraform-beginners).
 
 ---
 

@@ -91,7 +91,7 @@ ps -eZ | grep httpd
 id -Z
 ```
 
-Ready to practice DAC vs MAC hands-on? Our [SELinux for System Admins course](/courses) includes real RHEL labs where you'll see both access control layers in action.
+Ready to practice DAC vs MAC hands-on? Our [SELinux for System Admins course](/courses/selinux-system-admins) includes real RHEL labs where you'll see both access control layers in action.
 
 ---
 

@@ -71,7 +71,7 @@ On RHEL, the active policy is compiled. You don't edit `.te` files directly. Use
 3. Query the correct target type → confirm the rule exists
 4. Fix the label or enable the boolean
 
-Learn to investigate policy in our [SELinux for System Admins course](/courses).
+Learn to investigate policy in our [SELinux for System Admins course](/courses/selinux-system-admins).
 
 ---
 

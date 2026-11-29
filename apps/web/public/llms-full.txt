@@ -1,33 +1,464 @@
 # CopyPasteLearn
 
-> CopyPasteLearn is an online academy teaching IT automation, DevOps, and platform engineering through hands-on courses with real labs. Topics include Docker, Ansible, Terraform, Kubernetes, MLflow, SELinux, OpenClaw, and Node.js. Founded by Luca Berton, an Ansible Pilot author and speaker at Red Hat Summit 2026 and KubeCon EU 2026. Pro subscription: €29/month or €290/year.
+> CopyPasteLearn is an online academy teaching IT automation, DevOps, and platform engineering through video courses. Topics include AI agents (Claude Code, MCP, kagent, goose, Dapr Agents), Kubernetes, Docker, Ansible, Terraform, MLflow, SELinux, Node.js and a self-hosted AI homelab on a Mac. Founded by Luca Berton, an Ansible Pilot author and speaker at Red Hat Summit 2026 and KubeCon EU 2026. The first lesson of every course is free. Pro subscription: $29 per month or $300 per year.
 
 ## Platform
 
-CopyPasteLearn offers structured video courses with interactive labs. Each course includes lessons, resources, and practical exercises. Free preview lessons are available for every course. The platform is built with Next.js, uses Clerk for authentication, Mux for video delivery, and Stripe for payments.
+CopyPasteLearn offers structured video courses. Each course includes lessons, resources, and examples to follow in your own environment; interactive labs are temporarily unavailable. The first lesson of every course is free and needs no account. The platform is built with Next.js, uses Clerk for authentication, Mux for video delivery, and Stripe for payments.
 
 ## Courses
 
-### Docker Fundamentals
-Beginner course covering containers, images, Dockerfiles, volumes, networking, and Docker Compose. 5 lessons. Learn to build, run, and manage containerized applications.
+All 35 published courses. The first lesson of every course is free to watch without an account.
 
-### Node.js REST APIs
-Intermediate course on building production REST APIs with Express.js, TypeScript, and PostgreSQL. 5 lessons. Covers routing, middleware, database integration, and deployment.
+### Multi-Tenant Kubernetes with Capsule and vCluster
+URL: https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster
+Level: Intermediate
+
+One Kubernetes cluster per team is expensive, and one cluster for everyone is risky. This course builds the two levels in between on your Mac with kind: tenants made of namespaces with Capsule, and virtual clusters with vCluster, running inside a tenant. Along the way, you hear what the people behind these projects said in conversations recorded for udienza.com. The episodes: Capsule and Kamaji at Clastix with Dario Tranchitella, vCluster: GPUs on demand with Piotr Zaniewski, and How the CNCF judges with Bob Killen and Daniel Krook. You type every command yourself, watch each guardrail refuse something, see what a virtual cluster looks like from the host, and finish with a table that tells you which level a team needs. The narration is a synthetic voice made from the author's own voice.
+
+You will learn to:
+- Group namespaces into tenants with Capsule, and give each team owners who create their own namespaces
+- Give an owner her own client certificate, check what she can do, and let her list only her own namespaces and nodes
+- Set tenant-wide limits: number of namespaces, a quota for all namespaces together, default limits, network policies and storage classes
+- Give a team a virtual cluster with vCluster when it needs CRDs or cluster-admin rights
+- Read what a virtual cluster leaves in the host cluster, and how the tenant's limits still apply to it
+- Choose between a tenant namespace and a virtual cluster for a team
 
 ### Ansible Automation in 30 Minutes
-Beginner course for quick-start Ansible configuration management. 6 lessons. Covers inventory, playbooks, modules, roles, and automation patterns.
+URL: https://www.copypastelearn.com/courses/ansible-quickstart
+Level: Beginner
+
+A crash course in IT automation with Ansible, designed to give you the essential skills to start automating tasks and managing infrastructure in just 30 minutes. Perfect for busy professionals, this course focuses on practical, high-value techniques to achieve immediate results.
+
+You will learn to:
+- Install and set up Ansible in minutes
+- Write and execute your first playbook
+- Use core Ansible modules for automation
+- Create a basic automated workflow to manage infrastructure
+
+### Docker Fundamentals
+URL: https://www.copypastelearn.com/courses/docker-fundamentals
+Level: Beginner
+
+Learn Docker from scratch. Build, ship, and run containers with confidence. This hands-on course covers everything from basic container concepts to multi-stage builds.
+
+You will learn to:
+- Understand container and image concepts
+- Build custom Docker images with Dockerfiles
+- Manage container networking and volumes
+- Use Docker Compose for multi-container apps
+- Apply best practices for production containers
 
 ### OpenClaw: Your First AI Agent
-Beginner course on deploying and customizing AI agents with OpenClaw. 7 lessons. Covers Docker deployment, skills, memory system, messaging channels, and node pairing.
+URL: https://www.copypastelearn.com/courses/openclaw-agent
+Level: Beginner
 
-### MLflow for Kubernetes MLOps
-Intermediate course on the complete ML lifecycle on Kubernetes. 15 lessons. Covers experiment tracking, model registry, KServe serving, CI/CD pipelines, and monitoring.
+Deploy OpenClaw locally or on a small VPS, add real tools, create one reusable automation, and apply essential security guardrails. You'll leave with a working 'Ops Assistant' that generates a Daily Brief, creates an Action Queue, and does it all safely.
 
-### Terraform for Beginners
-Beginner course on Infrastructure as Code with Terraform. 15 lessons. Covers HCL syntax, providers, state management, modules, workspaces, security, and CI/CD.
+You will learn to:
+- Install and run OpenClaw (local Docker or VPS)
+- Configure identity/memory and a sane default agent profile
+- Connect 2 real tools (web/search + one work integration like email/Slack)
+- Build one end-to-end automation (Daily Brief + Action Queue)
+- Apply essential security: secrets, allowlists, prompt-injection safety check
+- Create a simple ops routine: logs, updates, backup/restore
+
+### Kubernetes Control Planes as a Service with Kamaji
+URL: https://www.copypastelearn.com/courses/kamaji-hosted-control-planes
+Level: Advanced
+
+When a platform team hands out whole clusters, every control plane usually needs its own machines. Kamaji runs them as pods in a management cluster instead, with their state in a shared datastore, while each tenant's worker nodes join from outside. This course builds that on your Mac with kind, from the first tenant control plane to an upgrade and a failure. It starts from a conversation recorded for udienza.com with Dario Tranchitella, CTO of Clastix, the company behind Kamaji. You type every command yourself and see what a control plane costs when it is a pod. The narration is a synthetic voice made from the author's own voice.
+
+You will learn to:
+- Prepare a management cluster with cert-manager, a datastore and Kamaji
+- Create a tenant control plane and connect to it with its own kubeconfig
+- Join a worker node to a tenant control plane and run a workload on it
+- Run several tenant control planes on one datastore, measure what each one uses, and see them in Headlamp, the Kubernetes web UI
+- Upgrade a tenant control plane while its API keeps answering
+- See how a tenant cluster behaves when its control plane pods fail, and remove everything the course created
+
+### MLflow on Kubernetes: ML at Scale
+URL: https://www.copypastelearn.com/courses/mlflow-kubernetes-mlops
+Level: Intermediate
+
+Build scalable MLOps with MLflow, KServe, Docker, and Kubernetes. Automate deployments, monitor models, and workflows. Learn to deploy ML models to Kubernetes at scale, implement CI/CD pipelines, track experiments, perform hyperparameter tuning, and build production-ready ML services.
+
+You will learn to:
+- Deploy ML models to Kubernetes at scale using MLflow and KServe
+- Implement CI/CD pipelines and automate model updates using Kubernetes
+- Track experiments, perform hyperparameter tuning, and compare model versions with MLflow
+- Build, package, and monitor production-ready ML services with Docker, MLflow, and Kubernetes
+
+### Claude Code Masterclass: Ship Real Code with AI
+URL: https://www.copypastelearn.com/courses/claude-code-masterclass
+Level: Intermediate
+
+Stop treating AI like a magic autocomplete and start using it like a sharp junior engineer who sits next to you — one you direct, review, and hold accountable. In 10 hands-on modules you'll master the Plan → Implement → Test → Review → Commit loop and use it to ship real, tested code with Claude Code: Best-of-N, honest test suites, safe git workflows, multimodal prompts, refactoring & docs, reusable skills, the GitHub MCP server, lifecycle hooks, and a production-readiness checklist. You stay the engineer of record — Claude proposes, you decide what ships.
+
+You will learn to:
+- Drive Claude Code through plan → implement → test → review → commit loops
+- Write a CLAUDE.md project brain file that gives consistent AI output
+- Generate, evaluate, and select Best-of-N implementations
+- Generate test suites and catch AI-introduced bugs with a self-review rubric
+- Run AI-assisted Git feature-branch workflows safely
+- Convert a screenshot or wireframe into a working UI with multimodal prompts
+- Author reusable Claude Skills and slash commands for your team
+- Produce a 5-axis production readiness report on AI-generated code
 
 ### SELinux for System Admins
-Beginner course on mandatory access control for RHEL and Fedora. 12 lessons. Covers contexts, booleans, policies, troubleshooting AVC denials, and Apache/PHP-FPM configuration.
+URL: https://www.copypastelearn.com/courses/selinux-system-admins
+Level: Beginner
+
+Master SELinux on RHEL 9/10. Learn mandatory access control, file contexts, booleans, AVC troubleshooting, and hands-on Apache labs — all with SELinux enforcing.
+
+### Build and Secure an MCP Server
+URL: https://www.copypastelearn.com/courses/build-and-secure-an-mcp-server
+Level: Intermediate
+
+Build a real MCP server in Python with the official SDK, serve it over HTTP, add authentication and hardening, then deploy it to a kagent cluster.
+
+You will learn to:
+- Build an MCP server in Python with typed tools, a resource and a prompt, and test it with the MCP Inspector
+- Serve a server over Streamable HTTP and call it with curl, a Python client and the Inspector
+- Protect a remote server with bearer tokens, scopes and the 401 and 403 responses the specification asks for
+- Harden a server with input validation, an allowlist, rate limits, an audit log and a design that treats stored text as data
+- Package a server as a container and deploy it to a Kubernetes cluster as a non-root, read-only workload
+- Register the server with kagent as a RemoteMCPServer and bind chosen tools to an AgentTemplate
+
+### Build Durable AI Agents with Dapr Agents
+URL: https://www.copypastelearn.com/courses/build-durable-ai-agents-with-dapr-agents
+Level: Intermediate
+
+Agents that survive restarts: workflows, state and pub/sub with Dapr Agents, from the first agent to a multi-agent system.
+
+You will learn to:
+- Install Dapr in slim mode, without containers, and make a first model call through a conversation component
+- Build a durable agent that finishes its task after its process is stopped halfway
+- Write workflows that mix plain steps with a model step, with a retry policy
+- Serve an agent over HTTP, then start, poll, terminate and purge its instances from a client
+- Connect an order agent, a policy agent and an orchestrator through pub/sub with Redis
+- Read the traces of the agent and its sidecar, keep the model key in a secret store, and add retries for the model
+
+### Talos Linux on Your Mac
+URL: https://www.copypastelearn.com/courses/talos-linux-on-your-mac
+Level: Intermediate
+
+Talos Linux is built to run Kubernetes and nothing else. There is no shell, no SSH and no package manager: you manage every node through an API with talosctl. This course runs Talos as containers on your Mac, so you can learn that API, the machine configuration, the network plugin and upgrades without any hardware. Each module starts from a conversation recorded for udienza.com at TalosCon in Amsterdam and at Open Source Summit Europe. You type every command yourself and finish knowing how to take what you practiced to real machines. The narration is a synthetic voice made from the author's own voice.
+
+You will learn to:
+- Create a Talos Linux cluster in Docker with talosctl, and connect to it with talosctl and kubectl
+- Read services, logs and files on a node through the Talos API, without a shell
+- Generate machine configuration, change it with patches, and check each change with a dry run before applying it
+- Replace the default network plugin with Cilium, and enforce a network policy
+- Upgrade Kubernetes on a Talos cluster and take an etcd snapshot
+- Know the ways to provision Talos on real machines, and remove everything the course created
+
+### Feature Flags Without Lock-In: OpenFeature in Java
+URL: https://www.copypastelearn.com/courses/openfeature-feature-flags-java
+Level: Intermediate
+
+A feature flag starts as a glorified conditional and ends as production configuration with a lifecycle. This course builds that lifecycle in Java with OpenFeature, the CNCF standard for feature flags: one evaluation API, a safe default on every call, providers you can swap, evaluation context for targeting, and hooks that send every evaluation to OpenTelemetry. It follows Simon Schrottner's talk at the Amsterdam Java User Group, as Luca Berton wrote it up on lucaberton.com, and his Udienza interview. You type every command yourself, break a flag on purpose to see the default win, move the same flag from flagd to self-hosted Flagsmith without touching the calls, and find a flag nobody evaluates any more before you delete it. The narration is a synthetic voice made from the author's own voice.
+
+You will learn to:
+- Tell release, ops, experiment and permission flags apart, and how long each should live
+- Evaluate flags through the OpenFeature Java SDK, and rely on the mandatory default when anything goes wrong
+- Swap the flag provider from flagd to Flagsmith without changing the evaluation calls
+- Target users and regions with evaluation context, and predict the result from the merge order
+- Send every flag evaluation to OpenTelemetry with a hook
+- Find obsolete flags from telemetry and remove them safely
+
+### Observe and Debug AI Agents with OpenTelemetry
+URL: https://www.copypastelearn.com/courses/observe-and-debug-ai-agents-with-opentelemetry
+Level: Intermediate
+
+Trace every model call and tool call of an agent, read the traces, and find why a run was slow, expensive or wrong.
+
+You will learn to:
+- Trace one model call as a span named by the OpenTelemetry GenAI conventions
+- Trace an agent loop as a tree of agent, chat and tool spans
+- Send traces to Jaeger over OTLP and read them in its search, timeline and GenAI views
+- Turn the agent's spans into token and duration metrics and query them in Prometheus
+- Put a Collector between the agent and Jaeger that redacts email addresses and keeps only useful traces
+- Find and fix four faults of a misbehaving agent from its traces alone
+
+### kagent 1.0: Run AI Agents on Kubernetes
+URL: https://www.copypastelearn.com/courses/kagent-ai-agents-on-kubernetes
+Level: Intermediate
+
+Install kagent 1.0, build a Kubernetes-native AI agent, give it MCP tools, contain it with egress policies and trace everything it does.
+
+You will learn to:
+- Install kagent 1.0 and Agent Substrate on a local Kubernetes cluster
+- Define an agent with a Harness, an AgentTemplate and an Agent, and talk to it through a Session
+- Bind MCP tools to an agent and read what the model can call
+- Control what an agent can reach with egress policies
+- Trace agent requests with OpenTelemetry
+- Suspend, resume and debug agents when something goes wrong
+
+### Legacy APIs as MCP Tools Through GraphQL
+URL: https://www.copypastelearn.com/courses/legacy-apis-mcp-tools-graphql
+Level: Intermediate
+
+Agents will call your services, and most of those services are old REST and SOAP APIs that nobody wants to rewrite. Generating one tool per endpoint fails too: agents choose worse when the list of tools grows. This course takes the path Željko Kozina showed at the Amsterdam Java User Group, as Luca Berton wrote it up on lucaberton.com: put a GraphQL facade in front of the old API, design tools from the screens people already use, and publish each GraphQL operation as an MCP tool. You build it in Java with Spring, on the Spring PetClinic REST API: first the facade, then tools written by hand with Spring AI, then tools that are only a reviewed GraphQL file with GATool. You call every tool yourself, so you see exactly what an agent sends and gets back. The narration is a synthetic voice made from the author's own voice.
+
+You will learn to:
+- Read the calls a legacy screen makes, and see what they cost an agent
+- Put a GraphQL facade in front of a REST API, and fetch a whole screen with one query
+- Keep the facade safe: read-only operations, depth limits and clean errors
+- Turn a named GraphQL operation into an MCP tool with Spring AI
+- Publish trusted GraphQL documents as MCP tools with GATool, and catch broken ones at startup
+- Keep the list of tools small, and know when tool search or dynamic tools are worth it
+
+### Run Coding Agents in Production with goose and AGENTS.md
+URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
+Level: Intermediate
+
+Install goose, teach it your project's rules with AGENTS.md, then run it the way a team does: recipes, CI, guardrails and a record of what it did.
+
+You will learn to:
+- Install a pinned goose and connect it to a model and to extensions
+- Write an AGENTS.md that measurably changes what the agent does, and prove goose received it
+- Use sessions, context commands, and global versus project instructions
+- Package repeatable work as a recipe and run it without a person
+- Run goose in GitHub Actions and validate the workflow with actionlint
+- Set guardrails with a hook and a read-only recipe, keep a session export as the record, and know the limits
+
+### Local AI on Apple Silicon (Ollama)
+URL: https://www.copypastelearn.com/courses/local-ai-on-apple-silicon
+Level: Beginner
+
+You will install Ollama on your Apple Silicon Mac and run models locally. You learn how to choose models that fit your memory and configure the server for security. You create a custom model using a Modelfile with specific system prompts. You also set up the service to run in the background on your GPU. You connect to these models from Python using the OpenAI SDK. You build a small agent loop that allows models to call external tools. You access the local server from containers without exposing it to the network. You use the same code patterns you already know for cloud APIs.
+
+You will learn to:
+- Install Ollama and run models on the Metal GPU
+- Select models that fit your Mac's available memory
+- Configure server settings for localhost-only access
+- Create custom models using Modelfiles with system prompts
+- Call local models from Python and containers
+
+### Clone your voice locally
+URL: https://www.copypastelearn.com/courses/clone-your-voice-locally
+Level: Beginner
+
+You will record a clean reference clip and use MLX to run text-to-speech models on your Mac. You compare three local engines to find the best speed and sound quality for your needs. You check every generated take with Whisper to ensure accuracy before finalizing your audio. You combine the checked takes into a single narration track for your video. You learn how to prepare audio using FFmpeg to remove noise and set loudness. You adjust model settings to control the delivery and emotion of the cloned voice. You apply consent and disclosure rules when using synthetic voices in your content. You finish with a narrated video that meets standard loudness levels.
+
+You will learn to:
+- Run text-to-speech models locally using MLX on Apple Silicon
+- Prepare a clean reference clip using FFmpeg commands
+- Clone a voice with Chatterbox and adjust delivery settings
+- Compare Qwen3-TTS and VoxCPM for speed and quality
+- Check audio accuracy with Whisper and narrate a video
+
+### Back up and restore a homelab
+URL: https://www.copypastelearn.com/courses/backup-and-restore
+Level: Beginner
+
+You will build a reliable backup system for your self-hosted services. You learn to distinguish between data that needs saving and items you can re-download. The course covers consistent database dumps and volume archives with checksums. You also create an off-machine copy and test the restore on a clean stack. You finish by rebuilding the entire setup from a repository and the latest backup. You schedule automated backups using launchd to keep your data safe. This process ensures you can recover quickly if your machine fails. You gain confidence in your backup plan through practical, tested steps.
+
+You will learn to:
+- Identify which data volumes require backup versus re-downloadable items
+- Create consistent database dumps using pg_dump from running containers
+- Generate volume archives and verify integrity with SHA-256 checksums
+- Copy encrypted backups to external storage and apply retention rules
+- Rebuild services from zero and schedule backups with launchd
+
+### Turn a Mac mini into a reproducible homelab server
+URL: https://www.copypastelearn.com/courses/reproducible-homelab-server
+Level: Beginner
+
+You will turn an Apple Silicon Mac mini into an always-on home server. You start by planning hardware choices and initializing a Git repository to track your setup steps. This foundation ensures your configuration is documented and ready for automation. You then configure remote access using SSH and Tailscale for secure connectivity. You also adjust power settings to keep the machine running continuously without interruption. Next, you use Homebrew with a Brewfile to manage software packages consistently. You create a Makefile that journals every command and output for full reproducibility. Finally, you add a read-only health check to verify system status. You learn to rebuild the entire setup on a clean machine from your repository.
+
+You will learn to:
+- Plan server hardware and document decisions in a Git repository
+- Configure SSH and Tailscale for secure remote access
+- Set power settings to prevent sleep and enable wake on network
+- Manage software packages using Homebrew and a Brewfile
+- Create a Makefile that journals commands and enables health checks
+
+### Virtual machines on Apple Silicon
+URL: https://www.copypastelearn.com/courses/virtual-machines-on-apple-silicon
+Level: Beginner
+
+You will build a Linux virtual machine on your Apple Silicon Mac using Colima and the Virtualization framework. You will point Docker to this VM and manage it with simple commands. You will share files between your Mac and the VM using virtiofs mounts. You will run AMD64 container images efficiently using Rosetta translation instead of slow emulation. You will size your VM correctly for your specific Mac hardware to avoid resource issues. You will create a plain Ubuntu VM with Lima for lab environments. You will configure launchd to start your VM automatically when you log in. You will learn to stop and clean up these virtual machines when you are done.
+
+You will learn to:
+- Start a Colima VM using the Apple Virtualization framework
+- Share files between Mac and VM using virtiofs mounts
+- Run AMD64 images on ARM using Rosetta translation
+- Size VM resources based on your Mac's hardware specs
+- Start VMs automatically at login using launchd services
+
+### Kubernetes on your Mac
+URL: https://www.copypastelearn.com/courses/kubernetes-on-your-mac
+Level: Beginner
+
+You will build a multi-node Kubernetes cluster on your Apple Silicon Mac using kind. You start by creating a single-node cluster and then expand it to three nodes using a configuration file. You install applications with Helm and reach them from your Mac using ingress or Gateway. You also manage persistent storage and resource limits for your pods. You finish by tearing down and rebuilding the entire environment in minutes. You use a Makefile to automate the setup and cleanup process. This ensures your cluster is reproducible and easy to manage. You gain hands-on experience with a real cluster that runs entirely on your laptop.
+
+You will learn to:
+- Create a kind cluster with a pinned node image
+- Define a three-node cluster using a YAML configuration file
+- Install and manage applications using Helm charts
+- Expose applications via port-forwarding or Gateway API
+- Automate cluster setup and teardown with a Makefile
+
+### Know what your homelab is doing (OpenTelemetry on a Mac)
+URL: https://www.copypastelearn.com/courses/monitor-homelab-opentelemetry
+Level: Beginner
+
+You will set up OpenTelemetry on your Mac to track host and job metrics. The course covers collecting data from CPU, memory, and disk, as well as custom job metrics. You will store this data in Prometheus and view it in Grafana. You will also configure alerts to notify your phone when services fail or jobs get stuck. You will run the collector in Docker and use a Python script for custom metrics. The setup uses Tailscale to access the dashboard from your phone. You will test alerts to ensure they work correctly. This process helps you keep your homelab healthy and visible while you are away.
+
+You will learn to:
+- Install OpenTelemetry Collector in Docker on macOS
+- Collect host metrics using node_exporter
+- Send custom job metrics via OTLP
+- Configure Prometheus and Grafana dashboards
+- Set up alerts for stuck jobs and down services
+
+### GenAI Ops on Your Mac: RAG, Guardrails and Evaluations
+URL: https://www.copypastelearn.com/courses/genai-ops-on-your-mac
+Level: Intermediate
+
+Build a handbook assistant that cites its sources, measure retrieval quality, and add guardrails and evaluations before release.
+
+You will learn to:
+- Index and query documents with Chroma and Ollama
+- Compare chunking, filters, and reranking
+- Run evaluation gates in CI and review the results
+
+### Spend Fewer Cloud Tokens: Offload Work to a Local Model
+URL: https://www.copypastelearn.com/courses/local-ai-offload
+Level: Intermediate
+
+Decide which AI tasks to run locally, measure whether the local model is good enough, and reserve cloud calls for work that needs them.
+
+You will learn to:
+- Compare output quality, latency, and token usage across endpoints
+- Route text processing and summarization to Ollama
+- Measure the effect on coding agents and tool-calling tests
+
+### Lessons Learned Building an AI Studio on a Mac
+URL: https://www.copypastelearn.com/courses/lessons-learned-building-an-ai-studio
+Level: Intermediate
+
+Work through short, practical fixes for the problems that come up when running a self-hosted AI studio on macOS.
+
+You will learn to:
+- Fix common shell and dependency-management problems on macOS
+- Troubleshoot Docker, Colima, and Kubernetes
+- Operate local models and agents and keep their services observable
+
+### Agentic AI on Your Mac: Llama Stack, MCP and Agent Lifecycle
+URL: https://www.copypastelearn.com/courses/agentic-ai-on-your-mac
+Level: Intermediate
+
+Build a local agent with Llama Stack and MCP, then deploy and update an agent on a Kubernetes cluster.
+
+You will learn to:
+- Call a local model through the Responses API
+- Connect MCP tools and enforce an agent's permissions
+- Trace, update, and roll back a Kubernetes agent
+
+### Node.js REST APIs
+URL: https://www.copypastelearn.com/courses/nodejs-rest-apis
+Level: Intermediate
+
+Build production-ready REST APIs with Node.js, Express, and TypeScript. From routing to authentication, this course covers the essentials of backend development.
+
+You will learn to:
+- Design RESTful API endpoints following best practices
+- Implement CRUD operations with Express and TypeScript
+- Add authentication and authorization
+- Handle errors and validation properly
+- Deploy your API to production
+
+### Terraform: Code, Deploy, and Scale
+URL: https://www.copypastelearn.com/courses/terraform-beginners
+Level: Beginner
+
+A practical approach for beginners to learn cloud infrastructure with Terraform. Gain foundational understanding of Infrastructure as Code (IaC), proficiency in HashiCorp Configuration Language (HCL), and hands-on skills provisioning AWS infrastructure with Terraform.
+
+You will learn to:
+- Foundational Knowledge of Infrastructure as Code (IaC)
+- Proficiency in HashiCorp Configuration Language (HCL)
+- Practical Skills in Terraform for Cloud Infrastructure Provisioning
+- Advanced Terraform Concepts and Best Practices
+
+### MLOps on Your Mac: Experiments, Model Registry and Trust
+URL: https://www.copypastelearn.com/courses/mlops-on-your-mac
+Level: Intermediate
+
+Follow a model from its first training run through registration, deployment, and monitoring, with checks before promotion.
+
+You will learn to:
+- Track runs and register model versions with MLflow
+- Explain predictions and monitor drift and bias with TrustyAI
+- Promote or roll back a model based on evaluation results
+
+### Claude Code Bootcamp: Build Real-World Software with AI
+URL: https://www.copypastelearn.com/courses/claude-code-bootcamp
+Level: Intermediate
+
+The complete Claude Code Bootcamp by Luca Berton — thirteen hands-on modules that teach you to ship real, tested software with Claude Code. You stay the engineer of record: Claude proposes, you review and merge. Master the Plan → Implement → Test → Review → Commit loop, then apply it across GCOE prompting, CLAUDE.md brain files, Best-of-N, testing & self-review, safe Git workflows, multimodal screenshot-to-UI, constrained refactoring & docs, reusable Skills, the GitHub MCP server, lifecycle Hooks, and a five-axis production-readiness review. Includes a ten-skill reusable library and a 20-question knowledge quiz.
+
+You will learn to:
+- Run the Plan → Implement → Test → Review → Commit loop on every change
+- Write Tech-Lead-grade GCOE prompts (Goal · Constraints · Output · Examples)
+- Author a lean CLAUDE.md behavior file that changes Claude's output
+- Generate Best-of-N candidates and select the winner on a 3-criterion rubric
+- Generate honest test suites and catch AI bugs with a self-review rubric
+- Run safe Git feature-branch workflows with atomic Conventional Commits
+- Turn a wireframe into a working UI with multimodal prompts
+- Refactor under written constraints and document from the diff
+- Package reusable Claude Skills and wire Hooks and the GitHub MCP server
+- Produce a five-axis production-readiness report with a go/no-go verdict
+
+### Self-host a social media scheduler (Postiz)
+URL: https://www.copypastelearn.com/courses/self-host-postiz
+Level: Beginner
+
+You will set up Postiz, an open-source social media scheduler, on your own machine. The course uses Docker Compose to run Postiz, Temporal, Postgres, and Redis together. You generate secrets outside Git and keep ports on localhost only. Images are pinned by digest to ensure stability and safe upgrades. You connect one social account and schedule a post to verify the workflow. You also learn to access the service securely from your phone using Tailscale. This setup gives you full control over your scheduling tool. You manage data persistence, backups, and cleanup steps for a self-hosted environment. By the end, you have a working, secure scheduler ready for daily use.
+
+You will learn to:
+- Generate secrets in a file outside Git with mode 600
+- Start services with make postiz-up and check health
+- Connect a social account and schedule a post
+- Pin images by SHA256 digest and roll back upgrades
+- Access the service via Tailscale serve on the tailnet
+
+### A personal AI agent on your Mac with Hermes Agent
+URL: https://www.copypastelearn.com/courses/hermes-agent
+Level: Beginner
+
+You will install Hermes Agent and connect it to a local Ollama model. This setup runs entirely on your Mac without per-token costs. You will configure the context window and start your first conversation. The agent uses terminal and file tools to help you work. You will manage approvals to ensure safety during destructive actions. You will create reusable skills and persistent memory for future sessions. You will connect an MCP server to expand the agent's capabilities. You will schedule recurring tasks that run automatically on a timer. Finally, you will configure safety settings to keep the agent contained. You will use deny rules and profiles to restrict access. You will avoid giving the agent secrets or sudo permissions. This course provides a complete guide to building a safe, local AI assistant.
+
+You will learn to:
+- Install Hermes Agent and connect a local Ollama model
+- Approve or refuse terminal commands during agent tasks
+- Create reusable skills and manage persistent memory files
+- Connect an MCP server and use its tools
+- Schedule recurring cron jobs and configure safety limits
+
+### llm-d Distributed Inference Without GPUs
+URL: https://www.copypastelearn.com/courses/llm-d-distributed-inference
+Level: Intermediate
+
+Use a Kubernetes simulation to observe how llm-d routes, queues, and scales inference requests, then compare the simulator with a GPU serving setup.
+
+You will learn to:
+- Inspect the inference gateway and KServe resources
+- Observe routing, priority queues, and prefix caching
+- Scale inference replicas from queue metrics and inspect the GPU configuration
+
+### Observability for AI Workloads
+URL: https://www.copypastelearn.com/courses/observability-for-ai-workloads
+Level: Intermediate
+
+Follow a request through a Kubernetes AI service and use traces, metrics, and logs to diagnose model and retrieval problems.
+
+You will learn to:
+- Measure time to first token, throughput, and queue pressure
+- Collect OpenTelemetry signals and correlate traces with logs
+- Choose indicators and route actionable alerts
 
 ## Instructor
 

@@ -84,7 +84,7 @@ With your local cluster running, you're ready to:
 - Deploy your first MLflow model
 - Test inference locally before going to production
 
-Learn the complete workflow in our [MLflow for Kubernetes course](/courses).
+Learn the complete workflow in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops).
 
 ---
 

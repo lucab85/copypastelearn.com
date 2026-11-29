@@ -87,7 +87,7 @@ curl http://localhost/index.php
 
 This lab uses TCP to demonstrate `name_connect`. Production setups often use Unix sockets with different SELinux checks (labels on the socket file).
 
-Practice this exact scenario in our [SELinux for System Admins course](/courses).
+Practice this exact scenario in our [SELinux for System Admins course](/courses/selinux-system-admins).
 
 ---
 

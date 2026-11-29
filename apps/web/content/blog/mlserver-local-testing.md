@@ -104,7 +104,7 @@ Train model → Log to MLflow → Serve with MLServer (local)
     → Test thoroughly → Build Docker image → Deploy to KServe
 ```
 
-Learn this complete workflow hands-on in our [MLflow for Kubernetes course](/courses).
+Learn this complete workflow hands-on in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops).
 
 ---
 

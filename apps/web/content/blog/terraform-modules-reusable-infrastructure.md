@@ -136,7 +136,7 @@ module "vpc" {
 
 ## Learn More
 
-Build reusable Terraform modules in our [Terraform for Beginners course](/courses).
+Build reusable Terraform modules in our [Terraform for Beginners course](/courses/terraform-beginners).
 
 ---
 

@@ -88,7 +88,7 @@ allow httpd_t var_t:file getattr;
 | `name_connect` denied | Enable boolean (`httpd_can_network_connect`) |
 | Write denied on upload dir | Label as `httpd_sys_rw_content_t` |
 
-Master this workflow in our [SELinux for System Admins course](/courses).
+Master this workflow in our [SELinux for System Admins course](/courses/selinux-system-admins).
 
 ---
 

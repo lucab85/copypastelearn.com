@@ -88,7 +88,7 @@ Always use `semanage fcontext` + `restorecon` for persistent changes:
 3. `restorecon -Rv` — apply it
 4. Verify with `ls -Z`
 
-Practice this workflow in our [SELinux for System Admins course](/courses) with real RHEL 9/10 labs.
+Practice this workflow in our [SELinux for System Admins course](/courses/selinux-system-admins) with real RHEL 9/10 labs.
 
 ---
 

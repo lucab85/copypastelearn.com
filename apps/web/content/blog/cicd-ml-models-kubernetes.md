@@ -111,7 +111,7 @@ kubectl set image deployment/wine-quality \
 
 ## Learn the Complete Pipeline
 
-Build a production CI/CD pipeline for ML models in our [MLflow for Kubernetes course](/courses) — hands-on with real tools and workflows.
+Build a production CI/CD pipeline for ML models in our [MLflow for Kubernetes course](/courses/mlflow-kubernetes-mlops) — hands-on with real tools and workflows.
 
 ---
 
