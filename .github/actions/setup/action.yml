@@ -1,5 +1,5 @@
 name: Setup project
-description: Set up pnpm, Node.js, dependency cache and reproducible install (adapted from LucaBerton CI).
+description: Use the reviewed shared website setup with this monorepo's runtime.
 inputs:
   install:
     description: Install dependencies
@@ -8,14 +8,12 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Setup pnpm
-      uses: pnpm/action-setup@v4
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
+    - name: Shared website setup
+      uses: lucab85/lucaberton.com/.github/actions/setup@a2df46a672039038b8872f1a857d0296923f0efa
       with:
+        manager: pnpm
+        pnpm-version: ''
         node-version: '24'
-        cache: pnpm
-    - name: Install dependencies
-      if: inputs.install == 'true'
-      run: pnpm install --frozen-lockfile
-      shell: bash
+        check-latest: 'false'
+        install: ${{ inputs.install }}
+        cache: ${{ inputs.install }}
