@@ -5,18 +5,16 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# The full Next.js build runs on Vercel for every push and PR, so this
-# workflow only provides a fast lint+typecheck pre-merge gate.
+# Vercel owns application builds; this workflow is the fast pre-merge gate.
 jobs:
   lint-typecheck:
     name: Lint & typecheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
