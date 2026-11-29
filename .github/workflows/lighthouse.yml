@@ -10,12 +10,6 @@ on:
     secrets:
       LHCI_GITHUB_APP_TOKEN:
         required: false
-  workflow_dispatch:
-    inputs:
-      url:
-        description: 'URL to audit (defaults to production)'
-        required: false
-        default: 'https://www.copypastelearn.com'
 
 concurrency:
   group: lighthouse-${{ github.ref }}
