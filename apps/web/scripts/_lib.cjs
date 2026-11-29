@@ -4,14 +4,19 @@
 const fs = require('fs');
 const path = require('path');
 
-const matter = (() => {
-  try {
-    return require('gray-matter');
-  } catch {
-    console.error('Missing dep gray-matter. Run: pnpm install');
-    process.exit(1);
+// Resolve the parser only for consumers that need frontmatter. Link-only audits
+// can run with Node built-ins and without installing the monorepo.
+let parser;
+function getMatter() {
+  if (!parser) {
+    try { parser = require('gray-matter'); }
+    catch (error) {
+      console.error('Missing dep gray-matter. Run: pnpm install');
+      throw error;
+    }
   }
-})();
+  return parser;
+}
 
 const ROOT = path.resolve(__dirname, '..');
 const BLOG_DIR = path.join(ROOT, 'content', 'blog');
@@ -36,7 +41,7 @@ function loadAllPosts() {
   const posts = [];
   for (const file of files) {
     const raw = fs.readFileSync(path.join(BLOG_DIR, file), 'utf-8');
-    const { data, content } = matter(raw);
+    const { data, content } = getMatter()(raw);
     if (data.draft) continue;
     const slug = file.replace(/\.mdx?$/, '');
     posts.push({
@@ -82,7 +87,7 @@ module.exports = {
   REPORTS_DIR,
   SITE_URL,
   BLOG_PATH,
-  matter,
+  get matter() { return getMatter(); },
   fs,
   path,
   ensureReportsDir,

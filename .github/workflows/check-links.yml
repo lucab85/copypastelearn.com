@@ -7,11 +7,19 @@ on:
       - 'apps/web/content/blog/**'
       - 'apps/web/src/app/**'
       - 'apps/web/scripts/check-broken-links.cjs'
+      - 'apps/web/scripts/check-new-internal-links.cjs'
+      - 'apps/web/scripts/_lib.cjs'
+      - '.github/workflows/check-links.yml'
+      - '.github/actions/setup/**'
   pull_request:
     paths:
       - 'apps/web/content/blog/**'
       - 'apps/web/src/app/**'
       - 'apps/web/scripts/check-broken-links.cjs'
+      - 'apps/web/scripts/check-new-internal-links.cjs'
+      - 'apps/web/scripts/_lib.cjs'
+      - '.github/workflows/check-links.yml'
+      - '.github/actions/setup/**'
 
 permissions:
   contents: read
@@ -23,8 +31,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup project
+      - name: Setup project (dependency-free)
         uses: ./.github/actions/setup
+        with:
+          install: 'false'
+
+      - name: Verify helper loads without dependencies
+        working-directory: apps/web
+        run: node -e "const { listBlogFiles } = require('./scripts/_lib.cjs'); if (!listBlogFiles().length) process.exit(1)"
 
       - name: Check for broken links
         working-directory: apps/web
