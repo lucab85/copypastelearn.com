@@ -91,3 +91,10 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Validate Open Graph / link preview
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        uses: lucab85/site-og-check@fb531e79d89c28ef2b3cad3f515c666752add04d # reviewed commit
+        with:
+          url: https://copypastelearn.com/
