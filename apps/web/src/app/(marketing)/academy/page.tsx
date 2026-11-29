@@ -30,7 +30,7 @@ import { proPitch } from "@/lib/pro-pitch";
 
 const TITLE = "Agentic AI Academy: Courses for AI Agents";
 const DESCRIPTION =
-  "Hands-on courses on running AI agents: kagent on Kubernetes, building and securing MCP servers, coding agents with goose, durable workflows with Dapr, and OpenTelemetry for agents.";
+  "Hands-on courses on running AI agents: kagent on Kubernetes, secure MCP servers, coding agents with goose, durable Dapr workflows and OpenTelemetry.";
 
 export const metadata: Metadata = {
   title: TITLE,
