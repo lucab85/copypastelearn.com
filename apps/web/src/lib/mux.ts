@@ -93,3 +93,32 @@ export function generateMuxTokens(playbackId: string): MuxTokens | undefined {
 
   return { playback: videoToken, thumbnail: thumbnailToken, storyboard: storyboardToken };
 }
+
+/**
+ * Sign one Mux token for a URL built on the server: "t" for a thumbnail, "v"
+ * for the stream. Used only for the free lesson's public video URLs (video
+ * search). Returns undefined when signing is not configured or the key is
+ * invalid, in which case callers use the unsigned (public) URL.
+ */
+export function signMuxToken(
+  playbackId: string,
+  audience: "v" | "t",
+  ttlSeconds: number
+): string | undefined {
+  if (!isMuxSigningConfigured()) return undefined;
+  const privateKey = getPrivateKey();
+  const keyBody = privateKey
+    .replace(/-----[A-Z ]+-----/g, "")
+    .replace(/\s/g, "");
+  if (keyBody.length < 100) return undefined;
+  return jwt.sign(
+    {
+      sub: playbackId,
+      aud: audience,
+      exp: Math.floor(Date.now() / 1000) + ttlSeconds,
+      kid: MUX_TOKEN_ID,
+    },
+    privateKey,
+    { algorithm: "RS256", keyid: MUX_TOKEN_ID }
+  );
+}

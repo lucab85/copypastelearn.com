@@ -50,6 +50,8 @@ export interface CourseDetail {
   trailerPlaybackId?: string | null;
   /** ISO date of the last content update. */
   contentUpdatedAt?: string | null;
+  /** ISO date the course was first published. */
+  publishedAt?: string | null;
   hasAssessment?: boolean;
   hasLabGuide?: boolean;
   /** Published shop products that go with the course. */

@@ -25,6 +25,7 @@ import { ProPitchLines } from "@/components/course/pro-pitch";
 import { TrackedLink } from "@/components/analytics/tracked-link";
 import { courseSeo } from "@/lib/course-seo";
 import { brandedTitle } from "@/lib/seo";
+import { muxPublicStreamUrl, muxPublicThumbnailUrl, videoObjectJsonLd } from "@/lib/video-seo";
 
 // Per-request memoization so generateMetadata + the page body share one DB call.
 const loadCourse = cache(getCourse);
@@ -153,6 +154,19 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
     INTERMEDIATE: "Intermediate",
     ADVANCED: "Advanced",
   };
+
+  // Video search: the trailer's playback ID is public, so Mux URLs work as is.
+  const trailerDate = course.publishedAt ?? course.contentUpdatedAt;
+  const trailerJsonLd = course.trailerPlaybackId && trailerDate
+    ? videoObjectJsonLd({
+        name: `${course.title}: course trailer`,
+        description: course.description,
+        thumbnailUrl: muxPublicThumbnailUrl(course.trailerPlaybackId),
+        contentUrl: muxPublicStreamUrl(course.trailerPlaybackId),
+        uploadDate: trailerDate,
+        isAccessibleForFree: true,
+      })
+    : null;
 
   const courseJsonLd = {
     "@context": "https://schema.org",
@@ -295,6 +309,12 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {trailerJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(trailerJsonLd) }}
+        />
+      )}
 
       {/* Breadcrumb nav */}
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
