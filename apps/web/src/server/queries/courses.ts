@@ -116,6 +116,7 @@ export async function getCourse(slug: string): Promise<CourseDetail | null> {
     track: course.track,
     trailerPlaybackId: course.trailerPlaybackId,
     contentUpdatedAt: course.contentUpdatedAt?.toISOString() ?? null,
+    publishedAt: course.publishedAt?.toISOString() ?? null,
     hasAssessment: !!course.assessment,
     hasLabGuide: labsAvailable && !!course.labGuide,
     companionProducts: course.companionProducts,

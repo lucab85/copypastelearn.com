@@ -23,6 +23,8 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PageEventTracker } from "@/components/analytics/page-event-tracker";
 import { brandedTitle, pickDescription } from "@/lib/seo";
+import { freeLessonVideoUrls, videoObjectJsonLd } from "@/lib/video-seo";
+import { getFreeLessonVideo } from "@/server/queries/video-seo";
 
 // Per-request memoization so generateMetadata + the page body share one DB call.
 const loadLesson = cache(getLesson);
@@ -130,6 +132,22 @@ export default async function LessonPage({ params }: LessonPageProps) {
     throw error;
   }
 
+  // Video search: only the free lesson (watchable without an account) gets a
+  // VideoObject, with stable thumbnail and stream URLs that sign on demand.
+  const freeVideo = await getFreeLessonVideo(slug, lessonSlug);
+  const videoJsonLd = freeVideo
+    ? videoObjectJsonLd({
+        name: `${freeVideo.title} (free lesson, ${freeVideo.courseTitle})`,
+        description:
+          freeVideo.description ||
+          `${freeVideo.title}: the free video lesson of the ${freeVideo.courseTitle} course on CopyPasteLearn.`,
+        ...freeLessonVideoUrls(slug, lessonSlug),
+        uploadDate: freeVideo.uploadDate,
+        durationSeconds: freeVideo.durationSeconds,
+        isAccessibleForFree: true,
+      })
+    : null;
+
   // A viewer without Pro can only be here on the free lesson: say what comes
   // next and what it costs, under the video.
   const access = await getViewerAccess();
@@ -146,6 +164,12 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      {videoJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd) }}
+        />
+      )}
       <PageEventTracker
         event="view_lesson"
         params={{
