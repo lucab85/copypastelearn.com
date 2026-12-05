@@ -47,6 +47,7 @@ const COVERS = [
   { slug: "kamaji-hosted-control-planes", track: "AI_HOMELAB", title: "Kubernetes Control Planes as a Service with Kamaji", command: "kubectl get tcp -n tenants" },
   { slug: "openfeature-feature-flags-java", track: "FOUNDATIONS", title: "Feature Flags Without Lock-In: OpenFeature in Java", command: "./run Details v2_enable" },
   { slug: "legacy-apis-mcp-tools-graphql", track: "AI_AGENTS", title: "Legacy APIs as MCP Tools Through GraphQL", command: "query GetOwnerDetails($id: ID!)" },
+  { slug: "codex-cli-for-engineers", track: "AI_AGENTS", title: "Codex CLI for Engineers", command: "codex login --device-auth" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
