@@ -209,6 +209,22 @@ You will learn to:
 - Publish trusted GraphQL documents as MCP tools with GATool, and catch broken ones at startup
 - Keep the list of tools small, and know when tool search or dynamic tools are worth it
 
+### Codex CLI for Engineers
+URL: https://www.copypastelearn.com/courses/codex-cli-for-engineers
+Level: Intermediate
+
+Codex is OpenAI's coding agent for the terminal. Many people meet it at the first obstacle: a login that wants a browser, on a server that has none. This course starts there and goes on to what an engineer has to decide: how Codex signs in, what it may read, write and run, which rules of the repository it follows, and how it runs when no person is there to answer a question. You work on Stockroom, a small Python project that comes with the course. Recorded with Codex CLI 0.174.0. Independent: not affiliated with, sponsored by or endorsed by OpenAI.
+
+You will learn to:
+- Sign in to Codex on any machine: with a browser, with a device code on a server that has no browser, or with an API key
+- Check that a device-code page is the real one before you type a code
+- Run a first task inside a workspace sandbox with approvals, and test what the sandbox refuses
+- Write an AGENTS.md, and prove that the next change follows it
+- Set defaults in config.toml, and switch model, reasoning effort and sandbox with profiles
+- Add a local MCP server to Codex, and see where it is stored
+- Run Codex unattended with codex exec, keep a record with the token usage, and know where the spend limit is set
+- Make Codex and Claude Code follow one set of rules and guardrails in the same repository
+
 ### Run Coding Agents in Production with goose and AGENTS.md
 URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
 Level: Intermediate

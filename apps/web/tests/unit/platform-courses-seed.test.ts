@@ -7,10 +7,12 @@ import { seedTalosCourse } from "../../prisma/seeds/talos-course";
 import { seedKamajiCourse } from "../../prisma/seeds/kamaji-course";
 import { seedOpenFeatureCourse } from "../../prisma/seeds/openfeature-course";
 import { seedGraphqlMcpCourse } from "../../prisma/seeds/graphql-mcp-course";
+import { seedCodexCliCourse } from "../../prisma/seeds/codex-cli-course";
 
 /**
- * The five courses of November 2026 are seeded as DRAFT. These tests pin the rules that keep a re-run of the seed
- * from publishing, announcing or overwriting anything, and the shape the lesson pages rely on.
+ * The five courses of November 2026 and "Codex CLI for Engineers" (December 2026, seven lessons) are seeded as DRAFT.
+ * These tests pin the rules that keep a re-run of the seed from publishing, announcing or overwriting anything, and
+ * the shape the lesson pages rely on.
  */
 
 type Call = { where: unknown; update: Record<string, unknown>; create: Record<string, unknown> };
@@ -37,14 +39,15 @@ function fakePrisma() {
 }
 
 const SEEDS = [
-  { name: "tenancy", seed: seedTenancyCourse, track: "AI_HOMELAB" },
-  { name: "talos", seed: seedTalosCourse, track: "AI_HOMELAB" },
-  { name: "kamaji", seed: seedKamajiCourse, track: "AI_HOMELAB" },
-  { name: "openfeature", seed: seedOpenFeatureCourse, track: "FOUNDATIONS" },
-  { name: "graphql-mcp", seed: seedGraphqlMcpCourse, track: "AI_AGENTS" },
+  { name: "tenancy", seed: seedTenancyCourse, track: "AI_HOMELAB", count: 6 },
+  { name: "talos", seed: seedTalosCourse, track: "AI_HOMELAB", count: 6 },
+  { name: "kamaji", seed: seedKamajiCourse, track: "AI_HOMELAB", count: 6 },
+  { name: "openfeature", seed: seedOpenFeatureCourse, track: "FOUNDATIONS", count: 6 },
+  { name: "graphql-mcp", seed: seedGraphqlMcpCourse, track: "AI_AGENTS", count: 6 },
+  { name: "codex-cli", seed: seedCodexCliCourse, track: "AI_AGENTS", count: 7 },
 ];
 
-describe.each(SEEDS)("$name course seed", ({ seed, track }) => {
+describe.each(SEEDS)("$name course seed", ({ seed, track, count }) => {
   it("creates one DRAFT, unannounced course with a cover, and a re-run changes nothing on it", async () => {
     const { prisma, courses } = fakePrisma();
     await seed(prisma);
@@ -64,13 +67,13 @@ describe.each(SEEDS)("$name course seed", ({ seed, track }) => {
     expect((c.create.prerequisites as string[]).length).toBeGreaterThanOrEqual(3);
   });
 
-  it("has six DRAFT lessons that a re-run refreshes by text only", async () => {
+  it("has its DRAFT lessons, which a re-run refreshes by text only", async () => {
     const { prisma, lessons } = fakePrisma();
     await seed(prisma);
-    expect(lessons).toHaveLength(6);
-    expect(lessons.map((l) => l.create.sortOrder)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(lessons).toHaveLength(count);
+    expect(lessons.map((l) => l.create.sortOrder)).toEqual(Array.from({ length: count }, (_, i) => i));
     expect(String(lessons[0].create.description)).toMatch(/synthetic voice/); // and in the first lesson's notes
-    expect(new Set(lessons.map((l) => l.create.slug)).size).toBe(6);
+    expect(new Set(lessons.map((l) => l.create.slug)).size).toBe(count);
     for (const l of lessons) {
       expect(l.create.status).toBe("DRAFT");
       for (const forbidden of ["status", "videoPlaybackId", "durationSeconds", "transcript"]) {
@@ -105,14 +108,14 @@ describe.each(SEEDS)("$name course seed", ({ seed, track }) => {
   });
 });
 
-describe("the five seeds together", () => {
-  it("use five different course slugs", async () => {
+describe("the seeds together", () => {
+  it("use a different course slug each", async () => {
     const slugs = new Set<string>();
     for (const { seed } of SEEDS) {
       const { prisma, courses } = fakePrisma();
       await seed(prisma);
       slugs.add(String(courses[0].create.slug));
     }
-    expect(slugs.size).toBe(5);
+    expect(slugs.size).toBe(SEEDS.length);
   });
 });
