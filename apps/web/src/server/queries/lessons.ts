@@ -6,6 +6,7 @@ import { hasCourseSubscription } from "@/lib/billing";
 import { getCurrentUser, NotFoundError, ForbiddenError } from "@/lib/auth";
 import type { LessonDetail } from "@copypastelearn/shared";
 import { freeLessonId } from "@/lib/free-lesson";
+import { getPublicCourse } from "./public-courses";
 
 /** Public, non-gated lesson facts (the same ones listed on the course page). */
 export interface LessonPublicMeta {
@@ -13,6 +14,8 @@ export interface LessonPublicMeta {
   description: string | null;
   durationSeconds: number | null;
   courseTitle: string;
+  /** The course's free lesson: anyone can watch it without an account. */
+  isFree: boolean;
 }
 
 /**
@@ -23,11 +26,29 @@ export interface LessonPublicMeta {
  * unauthenticated.
  *
  * Returns `null` when the lesson (or its course) is missing/unpublished.
+ *
+ * Read from the cached public course (one hour, dropped when an admin edits a
+ * course or lesson), so a lesson page does not query the database for facts
+ * the catalog already holds. A lesson the cache does not know is looked up in
+ * the database, so a lesson published by a seed or import is never reported
+ * as missing.
  */
 export async function getLessonPublicMeta(
   courseSlug: string,
   lessonSlug: string
 ): Promise<LessonPublicMeta | null> {
+  const course = await getPublicCourse(courseSlug);
+  const cached = course?.lessons.find((l) => l.slug === lessonSlug);
+  if (course && cached) {
+    return {
+      title: cached.title,
+      description: cached.description ?? null,
+      durationSeconds: cached.durationSeconds,
+      courseTitle: course.title,
+      isFree: cached.isFree,
+    };
+  }
+
   const lesson = await db.lesson.findFirst({
     where: {
       slug: lessonSlug,
@@ -35,10 +56,19 @@ export async function getLessonPublicMeta(
       status: "PUBLISHED",
     },
     select: {
+      id: true,
       title: true,
       description: true,
       durationSeconds: true,
-      course: { select: { title: true } },
+      course: {
+        select: {
+          title: true,
+          lessons: {
+            where: { status: "PUBLISHED" },
+            select: { id: true, sortOrder: true },
+          },
+        },
+      },
     },
   });
 
@@ -48,6 +78,7 @@ export async function getLessonPublicMeta(
         description: lesson.description,
         durationSeconds: lesson.durationSeconds,
         courseTitle: lesson.course.title,
+        isFree: freeLessonId(lesson.course.lessons) === lesson.id,
       }
     : null;
 }
@@ -62,6 +93,19 @@ export async function getLesson(
   lessonSlug: string
 ): Promise<LessonDetail> {
   const user = await getCurrentUser();
+
+  // A visitor without an account can only open the free lesson. When the
+  // cached public course already lists this lesson as a paid one, refuse here,
+  // before the database is asked for content that would be thrown away. The
+  // cache is only used to refuse: a free or unknown lesson takes the full
+  // path below, where the database decides.
+  if (!user) {
+    const course = await getPublicCourse(courseSlug);
+    const known = course?.lessons.find((l) => l.slug === lessonSlug);
+    if (known && !known.isFree) {
+      throw new ForbiddenError("Sign in to access this lesson");
+    }
+  }
 
   const lesson = await db.lesson.findFirst({
     where: {
