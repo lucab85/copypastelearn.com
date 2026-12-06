@@ -225,6 +225,22 @@ You will learn to:
 - Run Codex unattended with codex exec, keep a record with the token usage, and know where the spend limit is set
 - Make Codex and Claude Code follow one set of rules and guardrails in the same repository
 
+### Kubernetes Troubleshooting: Break It, Read It, Fix It
+URL: https://www.copypastelearn.com/courses/kubernetes-troubleshooting
+Level: Intermediate
+
+Kubernetes tells you why something fails, but in many places: a status column, a list of events, the log of a container that already ended, a field in the spec. This course reads them in a fixed order. Each of the nine lessons breaks a small shop app on purpose on a kind cluster on your own machine, reads the failure, fixes it and proves the fix.
+
+You will learn to:
+- Read ImagePullBackOff and ErrImagePull, roll back a bad tag, and give a private image its pull secret
+- Read exit codes, the log of a crashed container and OOMKilled
+- Find why pods stay Pending: taints, node selectors and a full quota
+- Follow a 502 from the proxy to the Service and its endpoints
+- Debug DNS inside the cluster and bring CoreDNS back
+- Get inside a container with no shell using an ephemeral debug container
+- Clear stuck finalizers safely and clean up ContainerStatusUnknown pods
+- Read etcd's latency metrics and know what to send to the people who own the disks
+
 ### Run Coding Agents in Production with goose and AGENTS.md
 URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
 Level: Intermediate
