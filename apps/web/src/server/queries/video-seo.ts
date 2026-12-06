@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { db } from "@/lib/db";
 import { freeLessonId } from "@/lib/free-lesson";
 
@@ -58,6 +59,17 @@ export async function getFreeLessonVideo(
     courseTitle: lesson.course.title,
   };
 }
+
+/**
+ * The same facts, cached for an hour (dropped when an admin edits a course or
+ * lesson). Only for the structured data printed on the lesson page. The stream
+ * and thumbnail routes keep the uncached check: they decide what is public.
+ */
+export const getFreeLessonVideoForPage = unstable_cache(
+  getFreeLessonVideo,
+  ["free-lesson-video-v1"],
+  { revalidate: 3600, tags: ["courses"] }
+);
 
 export interface VideoSitemapCourse {
   slug: string;

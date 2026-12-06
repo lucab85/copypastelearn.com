@@ -22,9 +22,9 @@ import { LabLauncher } from "./lab-launcher";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PageEventTracker } from "@/components/analytics/page-event-tracker";
-import { brandedTitle, pickDescription } from "@/lib/seo";
+import { brandedTitle, lessonDescription } from "@/lib/seo";
 import { freeLessonVideoUrls, videoObjectJsonLd } from "@/lib/video-seo";
-import { getFreeLessonVideo } from "@/server/queries/video-seo";
+import { getFreeLessonVideoForPage } from "@/server/queries/video-seo";
 
 // Per-request memoization so generateMetadata + the page body share one DB call.
 const loadLesson = cache(getLesson);
@@ -59,13 +59,9 @@ export async function generateMetadata({
   return {
     // Long lesson titles drop the brand suffix rather than exceed 60 chars.
     title: brandedTitle(title),
-    // Fall back to shorter copy when a long lesson title would push the
-    // description past 155 chars.
-    description: pickDescription([
-      `Watch the ${title} lesson on CopyPasteLearn. Master IT automation with expert-led video instruction and practical examples.`,
-      `Watch the ${title} lesson on CopyPasteLearn, with expert-led video instruction and practical examples.`,
-      `${title}: a CopyPasteLearn video lesson.`,
-    ]),
+    // The lesson's own description, its length and its course, and whether it
+    // is the free lesson. Kept within 155 characters.
+    description: lessonDescription({ ...meta, title }),
     alternates: { canonical: `/courses/${slug}/lessons/${lessonSlug}` },
     openGraph: { url: `/courses/${slug}/lessons/${lessonSlug}`, type: "website" },
     robots: { index: true, follow: true },
@@ -134,7 +130,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
 
   // Video search: only the free lesson (watchable without an account) gets a
   // VideoObject, with stable thumbnail and stream URLs that sign on demand.
-  const freeVideo = await getFreeLessonVideo(slug, lessonSlug);
+  const freeVideo = await getFreeLessonVideoForPage(slug, lessonSlug);
   const videoJsonLd = freeVideo
     ? videoObjectJsonLd({
         name: `${freeVideo.title} (free lesson, ${freeVideo.courseTitle})`,
