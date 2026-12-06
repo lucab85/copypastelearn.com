@@ -6,6 +6,7 @@ import { hasCourseSubscription } from "@/lib/billing";
 import { getCurrentUser } from "@/lib/auth";
 import type { CourseListItem, CourseDetail } from "@copypastelearn/shared";
 import { freeLessonId } from "@/lib/free-lesson";
+import { getPublicCourse } from "./public-courses";
 
 /**
  * Get all published courses with lesson count and optional user progress.
@@ -51,6 +52,11 @@ export async function getCourses(): Promise<CourseListItem[]> {
  */
 export async function getCourse(slug: string): Promise<CourseDetail | null> {
   const user = await getCurrentUser();
+
+  // Without an account there is no progress and no subscription, so the
+  // result is exactly the public course: serve it from the one-hour cache
+  // (dropped when an admin edits a course or lesson) instead of the database.
+  if (!user) return getPublicCourse(slug);
 
   const course = await db.course.findUnique({
     where: { slug, status: "PUBLISHED" },
