@@ -256,6 +256,21 @@ You will learn to:
 - Read Argo CD's health and sync status when an Application is Degraded or OutOfSync
 - Upgrade Argo CD without surprises
 
+### Kubernetes Behind a Corporate Network: Custom CAs, Private Registries and OIDC Sign-In
+URL: https://www.copypastelearn.com/courses/kubernetes-corporate-network-ca-registry-oidc
+Level: Advanced
+
+Make a Kubernetes cluster work behind a TLS-inspecting proxy, with a company CA, a private registry and company sign-in, on a kind cluster on your own machine. Everything is local: a CA you create, an intercepting proxy, a registry and an OIDC provider in the cluster.
+
+You will learn to:
+- Read "x509: certificate signed by unknown authority" and the certificate chain a proxy shows, with openssl s_client
+- Trust a company CA on the nodes, in containerd and in pods
+- Pull from a private registry with its own certificate
+- Set HTTP_PROXY and NO_PROXY so the cluster's own addresses never go through the proxy
+- Sign in to kubectl with OIDC and map groups to RBAC
+- Rotate a CA without an outage
+- Check what post-quantum TLS a cluster negotiates today
+
 ### Run Coding Agents in Production with goose and AGENTS.md
 URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
 Level: Intermediate

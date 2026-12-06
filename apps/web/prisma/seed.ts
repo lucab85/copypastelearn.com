@@ -10,6 +10,7 @@ import { seedGraphqlMcpCourse } from "./seeds/graphql-mcp-course";
 import { seedCodexCliCourse } from "./seeds/codex-cli-course";
 import { seedK8sTroubleshootingCourse } from "./seeds/k8s-troubleshooting-course";
 import { seedK8sGitopsCourse } from "./seeds/k8s-gitops-course";
+import { seedK8sCorpnetCourse } from "./seeds/k8s-corpnet-course";
 import { seedCatalogTracks } from "./seeds/catalog-tracks";
 
 const prisma = new PrismaClient();
@@ -1866,6 +1867,7 @@ async function main() {
   await seedCodexCliCourse(prisma);
   await seedK8sTroubleshootingCourse(prisma);
   await seedK8sGitopsCourse(prisma);
+  await seedK8sCorpnetCourse(prisma);
   await seedCatalogTracks(prisma);
 
   // Courses the seed creates as PUBLISHED get a publish date (their creation
