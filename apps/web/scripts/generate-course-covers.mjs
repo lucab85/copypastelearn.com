@@ -49,6 +49,7 @@ const COVERS = [
   { slug: "legacy-apis-mcp-tools-graphql", track: "AI_AGENTS", title: "Legacy APIs as MCP Tools Through GraphQL", command: "query GetOwnerDetails($id: ID!)" },
   { slug: "codex-cli-for-engineers", track: "AI_AGENTS", title: "Codex CLI for Engineers", command: "codex login --device-auth" },
   { slug: "kubernetes-troubleshooting", track: "AI_HOMELAB", title: "Kubernetes Troubleshooting: Break It, Read It, Fix It", command: "kubectl events --types=Warning" },
+  { slug: "gitops-helm-kustomize-argo-cd", track: "AI_HOMELAB", title: "GitOps on Your Mac: Helm, Kustomize and Argo CD", command: "kubectl get applications -n argocd" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

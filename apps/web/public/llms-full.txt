@@ -241,6 +241,21 @@ You will learn to:
 - Clear stuck finalizers safely and clean up ContainerStatusUnknown pods
 - Read etcd's latency metrics and know what to send to the people who own the disks
 
+### GitOps on Your Mac: Helm, Kustomize and Argo CD
+URL: https://www.copypastelearn.com/courses/gitops-helm-kustomize-argo-cd
+Level: Intermediate
+
+Move from kubectl apply to Git as the source of truth, on a kind cluster on your own machine: package a small shop app with Helm, give it dev and prod environments with Kustomize, and let Argo CD deploy both from a local Git server. Every lesson ends on evidence you can check.
+
+You will learn to:
+- Install a Helm chart the safe way: a pinned version, helm template before install, values and rollback
+- Write your own chart with values, a dependency and a hook
+- Build environments with Kustomize bases, overlays and generated ConfigMaps, and combine Helm with Kustomize
+- Install Argo CD and deploy an Application from a Git repository
+- Order a database migration with sync waves and hooks
+- Read Argo CD's health and sync status when an Application is Degraded or OutOfSync
+- Upgrade Argo CD without surprises
+
 ### Run Coding Agents in Production with goose and AGENTS.md
 URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
 Level: Intermediate

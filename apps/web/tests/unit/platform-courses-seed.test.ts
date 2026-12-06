@@ -9,6 +9,7 @@ import { seedOpenFeatureCourse } from "../../prisma/seeds/openfeature-course";
 import { seedGraphqlMcpCourse } from "../../prisma/seeds/graphql-mcp-course";
 import { seedCodexCliCourse } from "../../prisma/seeds/codex-cli-course";
 import { seedK8sTroubleshootingCourse } from "../../prisma/seeds/k8s-troubleshooting-course";
+import { seedK8sGitopsCourse } from "../../prisma/seeds/k8s-gitops-course";
 
 /**
  * The five courses of November 2026 and "Codex CLI for Engineers" (December 2026, seven lessons) are seeded as DRAFT.
@@ -47,6 +48,7 @@ const SEEDS = [
   { name: "graphql-mcp", seed: seedGraphqlMcpCourse, track: "AI_AGENTS", count: 6 },
   { name: "codex-cli", seed: seedCodexCliCourse, track: "AI_AGENTS", count: 7 },
   { name: "k8s-troubleshooting", seed: seedK8sTroubleshootingCourse, track: "AI_HOMELAB", count: 9 },
+  { name: "k8s-gitops", seed: seedK8sGitopsCourse, track: "AI_HOMELAB", count: 8 },
 ];
 
 describe.each(SEEDS)("$name course seed", ({ seed, track, count }) => {
