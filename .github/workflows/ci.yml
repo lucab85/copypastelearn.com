@@ -36,3 +36,6 @@ jobs:
 
       - name: noindex verification
         run: pnpm --filter @copypastelearn/web run seo:verify-noindex
+
+      - name: Plugin MCP and domain challenge contracts
+        run: pnpm --filter @copypastelearn/web exec vitest run tests/contract/plugin-mcp.test.ts tests/contract/openai-domain-challenge.test.ts
