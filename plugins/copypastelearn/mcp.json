@@ -3,7 +3,12 @@
   "mcpServers": {
     "copypastelearn": {
       "type": "streamable-http",
-      "url": "https://www.copypastelearn.com/api/mcp"
+      "url": "https://www.copypastelearn.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": { "type": "none" }
+        }
+      }
     }
   }
 }
