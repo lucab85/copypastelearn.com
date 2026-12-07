@@ -85,7 +85,7 @@ export const k8sTroubleshootingLessons = [
   {
     title: "Pending pods: taints, quotas and affinity",
     slug: "pending-pods-taints-quotas-and-affinity",
-    description: "`bin/lab break pending` prepares the shop for a sale: four api replicas, and a cache that asks for fast disks. A new cache pod stays Pending, and two api pods never exist. Read the FailedScheduling event, which counts the nodes per filter, and read it again after every fix: remove a maintenance taint that was forgotten on both workers while the control plane keeps its own, then label a node for the cache's node selector. For the missing pods, read the ResourceQuota and the FailedCreate events of the ReplicaSet, raise the quota, and prove it with `bin/lab verify pending`.",
+    description: "`bin/lab break pending` prepares the shop for a sale: four api replicas, and a cache that asks for fast disks. A new cache pod stays Pending, and two api pods never exist. Read the FailedScheduling event, which counts the nodes per filter, and read it again after every fix: remove a maintenance taint that was forgotten on both workers while the control plane keeps its own, then label a node for the cache's node selector. For the missing pods, read the ResourceQuota and the FailedCreate events of the ReplicaSet, raise the quota, and prove it with `bin/lab verify pending`. The scheduler checks a node selector in its node affinity filter, which is why the event says \"didn't match Pod's node affinity/selector\". Node affinity rules and pod affinity and anti-affinity are not covered.",
     sortOrder: 2,
     codeSnippets: [
       {
@@ -355,7 +355,7 @@ export async function seedK8sTroubleshootingCourse(prisma: PrismaClient) {
       ],
       prerequisites: [
         "Docker, with about 4 CPUs and 8 GB of memory for it",
-        "kind 0.33 or newer, kubectl 1.37, jq and curl",
+        "kind 0.33 or newer, kubectl 1.37, Python 3.7 or newer, jq and curl",
         "macOS, Linux or Windows with WSL2",
         "Basic kubectl: get, describe, logs and apply",
       ],

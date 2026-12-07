@@ -123,7 +123,7 @@ export const codexCliLessons = [
   {
     title: "Configuration and profiles",
     slug: "configuration-and-profiles",
-    description: "Set your defaults in config.toml, add a profile for reviews and one for hard problems, and check which sandbox each one gives before you rely on it, including what a misspelled profile name does. Then run a read-only review that changes no file.",
+    description: "Set your defaults in config.toml, add a profile for reviews and one for hard problems, and check which sandbox your defaults and the review profile give before you rely on them, including what a misspelled profile name does. Then run a read-only review that changes no file.",
     sortOrder: 3,
     codeSnippets: [
       {

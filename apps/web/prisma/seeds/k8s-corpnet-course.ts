@@ -50,7 +50,7 @@ export const k8sCorpnetLessons = [
   {
     title: "Trust a custom CA on nodes, in containerd and in pods",
     slug: "trust-a-custom-ca-on-nodes-in-containerd-and-in-pods",
-    description: "The nodes trust the company root, yet an app in a pod fails behind the proxy: a pod reads the trust store of its image, not the node's. Install trust-manager from its chart at a pinned version, add the company root as a source, and write one Bundle that delivers the public roots and the company root as a ConfigMap to every namespace with a label. Mount the bundle over the app's certificate folder, with no new image and no code change, and give a second namespace the bundle with one label. `bin/lab verify trust-layers` proves it.",
+    description: "The nodes trust the company root, yet an app in a pod fails behind the proxy: a pod reads the trust store of its image, not the node's. Install trust-manager from its chart at a pinned version, add the company root as a source, and read and apply one Bundle that delivers the public roots and the company root as a ConfigMap to every namespace with a label. Mount the bundle over the app's certificate folder, with no new image and no code change, and give a second namespace the bundle with one label. `bin/lab verify trust-layers` proves it.",
     sortOrder: 1,
     codeSnippets: [
       {
@@ -291,6 +291,7 @@ export async function seedK8sCorpnetCourse(prisma: PrismaClient) {
         "kind 0.33 or newer, kubectl 1.37, Helm 4, jq, curl and Python 3",
         "OpenSSL 3 or newer as `openssl` (OpenSSL 4 for the post-quantum lesson)",
         "macOS, Linux or Windows with WSL2",
+        "Internet access: the lab pulls images from Docker Hub, gcr.io, quay.io, ghcr.io and public.ecr.aws and Helm charts from charts.jetstack.io, charts.dexidp.io and github.com, and the lab's own proxy connects directly to public.ecr.aws and example.com, not through your company's proxy",
         "Basic kubectl: get, describe, logs and apply",
       ],
       estimatedDuration: 34,
