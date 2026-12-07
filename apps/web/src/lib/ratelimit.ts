@@ -21,6 +21,7 @@ const buckets = {
   "download:token": { limit: 100, window: "1 m" },
   "regenerate:user": { limit: 10, window: "10 m" },
   "assistant:ip": { limit: 30, window: "1 m" },
+  "mcp:ip": { limit: 60, window: "1 m" },
 } as const;
 
 export type RateLimitBucket = keyof typeof buckets;
