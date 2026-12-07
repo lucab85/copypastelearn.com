@@ -280,7 +280,7 @@ export async function seedK8sGitopsCourse(prisma: PrismaClient) {
       title: "GitOps on Your Mac: Helm, Kustomize and Argo CD",
       slug: K8S_GITOPS_COURSE_SLUG,
       description:
-        "Most teams start with `kubectl apply` and a folder of YAML. It works until there are three environments, a chart from another team, and nobody knows which commit runs in production. This course moves a small app from `kubectl apply` to Git as the source of truth, one step at a time: install charts the safe way, write a chart of your own, describe each environment as a Kustomize overlay, and let Argo CD deploy everything from a Git server.\n\nEverything runs on your own machine: a kind cluster with three nodes, a shop in three parts (a web front on nginx, an api in Python, and a Redis cache), Gitea as the Git server inside the cluster, and Argo CD. The starter repository, k8s-practice-starter, creates the cluster and the shop with `bin/lab up`, and prepares each lesson with `bin/lab start <scenario>`. No account, no cloud, no cost. The lessons use kind v0.33.0 with the node image kindest/node:v1.37.0, kubectl 1.37 with its built-in Kustomize, Helm 4.3, Gitea's chart 12.7.0 and Argo CD v3.6.4.\n\nEvery lesson ends on evidence you can check yourself, and on `bin/lab verify <scenario>`. A final assessment and a hands-on lab, a staging environment and a change promoted from dev to prod by pull request only, close the course.\n\nThe narration is a synthetic voice made from the author's own voice.",
+        "Most teams start with `kubectl apply` and a folder of YAML. It works until there are three environments, a chart from another team, and nobody knows which commit runs in production. This course moves a small app from `kubectl apply` to Git as the source of truth, one step at a time: install charts the safe way, deploy the shop from a chart of its own, describe each environment as a Kustomize overlay, and let Argo CD deploy everything from a Git server.\n\nEverything runs on your own machine: a kind cluster with three nodes, a shop in three parts (a web front on nginx, an api in Python, and a Redis cache), Gitea as the Git server inside the cluster, and Argo CD. The starter repository, k8s-practice-starter, creates the cluster and the shop with `bin/lab up`, and prepares each lesson with `bin/lab start <scenario>`. No account, no cloud, no cost. The lessons use kind v0.33.0 with the node image kindest/node:v1.37.0, kubectl 1.37 with its built-in Kustomize, Helm 4.3, Gitea's chart 12.7.0 and Argo CD v3.6.4.\n\nEvery lesson ends on evidence you can check yourself, and on `bin/lab verify <scenario>`. A final assessment and a hands-on lab, a staging environment and a change promoted from dev to prod by pull request only, close the course.\n\nThe narration is a synthetic voice made from the author's own voice.",
       difficulty: "INTERMEDIATE",
       track: "AI_HOMELAB",
       status: "DRAFT",
@@ -290,7 +290,7 @@ export async function seedK8sGitopsCourse(prisma: PrismaClient) {
       outcomes: [
         "Pin a chart version, read everything a chart creates with helm template before you install it, and keep credentials out of the values",
         "Roll back a failed Helm upgrade, and know why an upgrade must get the same values file every time",
-        "Write a chart of your own with templates, values, a dependency from a public chart repository and a pre-upgrade hook",
+        "Read, lint, install and upgrade the shop's own chart: templates, values, a dependency from a public chart repository pinned in Chart.lock, and a pre-upgrade hook",
         "Describe dev and prod as Kustomize overlays over a shared base, with patches and generated ConfigMaps",
         "See a change before you apply it with kubectl kustomize and kubectl diff, and why a new ConfigMap hash rolls the pods out",
         "Render a chart you do not own inside a Kustomize overlay, patch it where its values stop, and choose between Helm, Kustomize and both",
@@ -301,7 +301,7 @@ export async function seedK8sGitopsCourse(prisma: PrismaClient) {
       ],
       prerequisites: [
         "Docker, with about 4 CPUs and 8 GB of memory for it",
-        "kind 0.33 or newer, kubectl 1.37, Helm 4, Git, jq and curl",
+        "kind 0.33 or newer, kubectl 1.37, Helm 4, Git, Python 3, jq and curl",
         "macOS, Linux or Windows with WSL2",
         "Basic kubectl: get, describe, logs and apply",
       ],
