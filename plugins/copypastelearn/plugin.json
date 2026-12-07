@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "copypastelearn",
+  "version": "0.1.0",
+  "description": "Find published CopyPasteLearn courses and preview their syllabi.",
+  "author": { "name": "CopyPasteLearn" },
+  "homepage": "https://www.copypastelearn.com/courses",
+  "repository": "https://github.com/lucab85/copypastelearn.com",
+  "keywords": ["education", "courses", "ansible", "kubernetes", "ai"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CopyPasteLearn",
+        "shortDescription": "Find hands-on tech courses",
+        "longDescription": "Search the published CopyPasteLearn catalog by topic or skill level, inspect public learning outcomes and lesson titles, and open the official course page. This plugin does not access learner accounts, deliver paid materials, or enroll learners.",
+        "developerName": "CopyPasteLearn",
+        "category": "Education",
+        "capabilities": ["Search courses", "Preview syllabi"],
+        "websiteURL": "https://www.copypastelearn.com",
+        "supportURL": "https://www.copypastelearn.com/contact",
+        "privacyPolicyURL": "https://www.copypastelearn.com/privacy",
+        "termsOfServiceURL": "https://www.copypastelearn.com/terms",
+        "defaultPrompt": [
+          "Find a beginner Ansible course.",
+          "Compare available Kubernetes courses by skill level.",
+          "Show me what I'd learn in a course on AI agents."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

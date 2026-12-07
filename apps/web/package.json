@@ -51,6 +51,7 @@
   "dependencies": {
     "@clerk/nextjs": "^7.10.7",
     "@copypastelearn/shared": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@mux/mux-player-react": "^3.0.0",
     "@prisma/client": "^5.0.0",
     "@radix-ui/react-dialog": "^1.1.0",

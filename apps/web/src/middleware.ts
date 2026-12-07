@@ -17,6 +17,7 @@ const isPublicRoute = createRouteMatcher([
   // HTML page and fail with "Unexpected token '<' ... is not valid JSON".
   "/api/checkout(.*)",
   "/api/assistant(.*)",
+  "/api/mcp",
   "/api/agent(.*)",
   "/api/analytics(.*)",
   // Next-step emails: the cron checks CRON_SECRET, the unsubscribe link is
