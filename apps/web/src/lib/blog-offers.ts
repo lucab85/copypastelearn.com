@@ -36,9 +36,11 @@ const COURSES = {
     title: "SELinux for System Admins",
     freeLesson: "introduction-to-selinux",
   },
+  // Dec 9, 2026: the Claude Code Bootcamp course was unpublished (owner's decision); Claude Code posts now offer
+  // the Masterclass, the owner's own course (its free lesson keeps the same slug).
   claudeCode: {
-    slug: "claude-code-bootcamp",
-    title: "Claude Code Bootcamp: Build Real-World Software with AI",
+    slug: "claude-code-masterclass",
+    title: "Claude Code Masterclass: Ship Real Code with AI",
     freeLesson: "setup-ai-first-mindset",
   },
   openclaw: {
