@@ -1,5 +1,7 @@
 name: Setup project
-description: Use the reviewed shared website setup with this monorepo's runtime.
+description: pnpm + Node.js 24 setup for this monorepo's CI.
+# Self-contained: the shared action this used to call (lucab85/lucaberton.com)
+# is no longer reachable from this repo.
 inputs:
   install:
     description: Install dependencies
@@ -8,12 +10,16 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Shared website setup
-      uses: lucab85/lucaberton.com/.github/actions/setup@a2df46a672039038b8872f1a857d0296923f0efa
+    - name: Setup pnpm (version from package.json packageManager)
+      uses: pnpm/action-setup@v5
+    - name: Setup Node.js
+      uses: actions/setup-node@v5
       with:
-        manager: pnpm
-        pnpm-version: ''
         node-version: '24'
-        check-latest: 'false'
-        install: ${{ inputs.install }}
-        cache: ${{ inputs.install }}
+        check-latest: false
+        cache: ${{ inputs.install == 'true' && 'pnpm' || '' }}
+        package-manager-cache: false
+    - name: Install locked dependencies
+      if: inputs.install == 'true'
+      shell: bash
+      run: pnpm install --frozen-lockfile
