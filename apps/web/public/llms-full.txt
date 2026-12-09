@@ -271,6 +271,21 @@ You will learn to:
 - Rotate a CA without an outage
 - Check what post-quantum TLS a cluster negotiates today
 
+### Kubernetes Traffic: Gateway API, Rate Limiting and Network Policies
+URL: https://www.copypastelearn.com/courses/kubernetes-traffic-gateway-api-rate-limiting-network-policies
+Level: Intermediate
+
+Get traffic into a Kubernetes cluster with Gateway API, limit it, split it, and decide what may talk to what inside, on a kind cluster on your own machine: Envoy Gateway, Cilium in a second small cluster, kind's own CNI for NetworkPolicy, Istio in ambient mode, ExternalDNS with a DNS server in the cluster, and cert-manager.
+
+You will learn to:
+- Limit each client on a route, count the 429s, and make a limit global with Redis
+- Move an Ingress to Gateway API: GatewayClass, Gateway, HTTPRoute and who owns which
+- Add retries, timeouts and a weighted canary to a route
+- Choose a CNI and install Cilium on a cluster without one
+- Start from default deny and allow each flow with NetworkPolicy
+- Decide whether you need a service mesh, with Istio ambient on the same app
+- Let ExternalDNS write DNS records and cert-manager issue certificates for your routes
+
 ### Run Coding Agents in Production with goose and AGENTS.md
 URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
 Level: Intermediate
