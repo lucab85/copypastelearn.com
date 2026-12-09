@@ -41,10 +41,6 @@ export const k8sGitopsLessons = [
         title: "Helm: helm template",
         url: "https://helm.sh/docs/helm/helm_template/",
       },
-      {
-        title: "Kubernetes Recipes: install Helm on Ubuntu",
-        url: "https://kubernetes.recipes/recipes/helm/install-helm-ubuntu/",
-      },
     ],
   },
   {
@@ -71,14 +67,6 @@ export const k8sGitopsLessons = [
       {
         title: "Helm: chart hooks",
         url: "https://helm.sh/docs/topics/charts_hooks/",
-      },
-      {
-        title: "Kubernetes Recipes: Helm chart dependencies",
-        url: "https://kubernetes.recipes/recipes/helm/helm-chart-dependencies-guide/",
-      },
-      {
-        title: "Kubernetes Recipes: Helm hooks",
-        url: "https://kubernetes.recipes/recipes/helm/helm-hooks-lifecycle/",
       },
     ],
   },
@@ -107,14 +95,6 @@ export const k8sGitopsLessons = [
         title: "Kustomize reference",
         url: "https://kubectl.docs.kubernetes.io/references/kustomize/",
       },
-      {
-        title: "Kubernetes Recipes: Kustomize guide",
-        url: "https://kubernetes.recipes/recipes/configuration/kubernetes-kustomize-guide/",
-      },
-      {
-        title: "Kubernetes Recipes: Kustomize overlays",
-        url: "https://kubernetes.recipes/recipes/configuration/kubernetes-kustomize-overlays-guide/",
-      },
     ],
   },
   {
@@ -137,10 +117,6 @@ export const k8sGitopsLessons = [
       {
         title: "Kustomize: HelmChartInflationGenerator",
         url: "https://kubectl.docs.kubernetes.io/references/kustomize/builtins/#_helmchartinflationgenerator_",
-      },
-      {
-        title: "Kubernetes Recipes: Kustomize vs Helm",
-        url: "https://kubernetes.recipes/recipes/configuration/kustomize-vs-helm-comparison/",
       },
     ],
   },
@@ -168,10 +144,6 @@ export const k8sGitopsLessons = [
       {
         title: "Argo CD: automated sync",
         url: "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
-      },
-      {
-        title: "Kubernetes Recipes: install Argo CD on Ubuntu",
-        url: "https://kubernetes.recipes/recipes/deployments/install-argocd-ubuntu/",
       },
       {
         title: "Luca Berton: install Argo CD on Ubuntu 24.04",
@@ -208,10 +180,6 @@ export const k8sGitopsLessons = [
       {
         title: "Argo CD: resource hooks",
         url: "https://argo-cd.readthedocs.io/en/stable/user-guide/resource_hooks/",
-      },
-      {
-        title: "Kubernetes Recipes: Argo CD sync waves for a database migration",
-        url: "https://kubernetes.recipes/recipes/deployments/argocd-sync-waves-database-migration/",
       },
     ],
   },
@@ -262,10 +230,6 @@ export const k8sGitopsLessons = [
       {
         title: "Argo CD: upgrading",
         url: "https://argo-cd.readthedocs.io/en/stable/operator-manual/upgrading/overview/",
-      },
-      {
-        title: "Kubernetes Recipes: what is new in Argo CD 3.6",
-        url: "https://kubernetes.recipes/recipes/deployments/what-s-new-in-argo-cd-v3-6-0-upgrade-guide-for-operators/",
       },
     ],
   },

@@ -41,14 +41,6 @@ export const k8sTroubleshootingLessons = [
         title: "Kubernetes: pull an image from a private registry",
         url: "https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/",
       },
-      {
-        title: "Kubernetes Recipes: ImagePullBackOff troubleshooting",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/imagepullbackoff-troubleshooting/",
-      },
-      {
-        title: "Kubernetes Recipes: image pull secrets",
-        url: "https://kubernetes.recipes/recipes/configuration/image-pull-secrets/",
-      },
     ],
   },
   {
@@ -75,10 +67,6 @@ export const k8sTroubleshootingLessons = [
       {
         title: "Kubernetes: assign memory resources",
         url: "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
-      },
-      {
-        title: "Kubernetes Recipes: OOMKilled troubleshooting",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/kubernetes-oomkilled-troubleshooting/",
       },
     ],
   },
@@ -111,14 +99,6 @@ export const k8sTroubleshootingLessons = [
         title: "Kubernetes: assigning pods to nodes",
         url: "https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
       },
-      {
-        title: "Kubernetes Recipes: untolerated taint on the control plane",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/kubernetes-node-untolerated-taint-master/",
-      },
-      {
-        title: "Kubernetes Recipes: resource quota exceeded",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/resource-quota-exceeded-error/",
-      },
     ],
   },
   {
@@ -150,10 +130,6 @@ export const k8sTroubleshootingLessons = [
         title: "Kubernetes: debug Services",
         url: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
       },
-      {
-        title: "Kubernetes Recipes: fix 502 Bad Gateway",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/fix-502-bad-gateway-kubernetes/",
-      },
     ],
   },
   {
@@ -180,10 +156,6 @@ export const k8sTroubleshootingLessons = [
       {
         title: "Kubernetes: debugging DNS resolution",
         url: "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/",
-      },
-      {
-        title: "Kubernetes Recipes: CoreDNS troubleshooting",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/coredns-troubleshooting/",
       },
     ],
   },
@@ -212,14 +184,6 @@ export const k8sTroubleshootingLessons = [
         title: "Kubernetes: ephemeral containers",
         url: "https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/",
       },
-      {
-        title: "Kubernetes Recipes: exec into a pod",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/kubernetes-exec-into-pod/",
-      },
-      {
-        title: "Kubernetes Recipes: debug pods",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/kubernetes-debug-pods/",
-      },
     ],
   },
   {
@@ -242,10 +206,6 @@ export const k8sTroubleshootingLessons = [
       {
         title: "Kubernetes: finalizers",
         url: "https://kubernetes.io/docs/concepts/overview/working-with-objects/finalizers/",
-      },
-      {
-        title: "Kubernetes Recipes: stuck resources and finalizers",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/stuck-resources-finalizers/",
       },
       {
         title: "Luca Berton: fix ContainerStatusUnknown",
@@ -278,14 +238,6 @@ export const k8sTroubleshootingLessons = [
         title: "Kubernetes: Secrets",
         url: "https://kubernetes.io/docs/concepts/configuration/secret/",
       },
-      {
-        title: "Kubernetes Recipes: ConfigMap too large",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/configmap-too-large-error/",
-      },
-      {
-        title: "Kubernetes Recipes: ConfigMap hot reload",
-        url: "https://kubernetes.recipes/recipes/configuration/kubernetes-configmap-hot-reload/",
-      },
     ],
   },
   {
@@ -316,10 +268,6 @@ export const k8sTroubleshootingLessons = [
       {
         title: "Kubernetes: operating etcd clusters",
         url: "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
-      },
-      {
-        title: "Kubernetes Recipes: etcd high latency",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/etcd-high-latency-troubleshooting/",
       },
     ],
   },

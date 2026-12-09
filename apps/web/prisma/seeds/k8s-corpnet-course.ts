@@ -37,14 +37,6 @@ export const k8sCorpnetLessons = [
         title: "OpenSSL: s_client",
         url: "https://docs.openssl.org/master/man1/openssl-s_client/",
       },
-      {
-        title: "Kubernetes Recipes: Podman TLS x509 behind a corporate proxy",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/podman-tls-x509-corporate-proxy/",
-      },
-      {
-        title: "Kubernetes Recipes: custom CA in Kubernetes",
-        url: "https://kubernetes.recipes/recipes/security/custom-ca-kubernetes/",
-      },
     ],
   },
   {
@@ -67,14 +59,6 @@ export const k8sCorpnetLessons = [
       {
         title: "trust-manager documentation",
         url: "https://cert-manager.io/docs/trust/trust-manager/",
-      },
-      {
-        title: "Kubernetes Recipes: custom CA in Kubernetes",
-        url: "https://kubernetes.recipes/recipes/security/custom-ca-kubernetes/",
-      },
-      {
-        title: "Kubernetes Recipes: custom CA in OpenShift",
-        url: "https://kubernetes.recipes/recipes/security/custom-ca-openshift/",
       },
     ],
   },
@@ -103,14 +87,6 @@ export const k8sCorpnetLessons = [
         title: "Kubernetes: pull an image from a private registry",
         url: "https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/",
       },
-      {
-        title: "Kubernetes Recipes: private container registry",
-        url: "https://kubernetes.recipes/recipes/deployments/private-container-registry-kubernetes/",
-      },
-      {
-        title: "Kubernetes Recipes: image pull secrets",
-        url: "https://kubernetes.recipes/recipes/configuration/image-pull-secrets/",
-      },
     ],
   },
   {
@@ -133,10 +109,6 @@ export const k8sCorpnetLessons = [
       {
         title: "containerd: registry host configuration",
         url: "https://github.com/containerd/containerd/blob/main/docs/hosts.md",
-      },
-      {
-        title: "Kubernetes Recipes: Podman TLS x509 behind a corporate proxy",
-        url: "https://kubernetes.recipes/recipes/troubleshooting/podman-tls-x509-corporate-proxy/",
       },
     ],
   },
@@ -168,10 +140,6 @@ export const k8sCorpnetLessons = [
       {
         title: "kubelogin on GitHub",
         url: "https://github.com/int128/kubelogin",
-      },
-      {
-        title: "Kubernetes Recipes: OIDC authentication",
-        url: "https://kubernetes.recipes/recipes/security/kubernetes-oidc-authentication-guide/",
       },
     ],
   },
@@ -249,10 +217,6 @@ export const k8sCorpnetLessons = [
       {
         title: "Kubernetes blog: post-quantum cryptography in Kubernetes",
         url: "https://kubernetes.io/blog/2025/07/18/pqc-in-k8s/",
-      },
-      {
-        title: "Kubernetes Recipes: post-quantum cryptography in Kubernetes",
-        url: "https://kubernetes.recipes/recipes/security/post-quantum-cryptography-kubernetes/",
       },
     ],
   },
