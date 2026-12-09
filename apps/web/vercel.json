@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "if [ \"$VERCEL_ENV\" = \"production\" ] || [ -z \"$VERCEL_GIT_PREVIOUS_SHA\" ]; then exit 1; fi; cd ../.. && turbo query affected --base=\"$VERCEL_GIT_PREVIOUS_SHA\" --packages=\"@copypastelearn/web\" --exit-code",
+  "buildCommand": "pnpm run verify:build && pnpm run vercel-build",
+  "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ] || { [ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- \":/\" \":(top,exclude).github\" \":(top,exclude)services\" \":(top,exclude)deploy\" \":(top,exclude)docker-compose.prod.yml\"; }",
   "crons": [
     {
       "path": "/api/cron/data-retention",

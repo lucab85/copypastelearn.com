@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/sync-promo.mjs copypastelearn.com && if [ \"$VERCEL_ENV\" = \"production\" ] || [ \"$MIGRATE_ON_PREVIEW\" = \"1\" ]; then prisma migrate deploy && next build; else next build; fi",
+    "verify:build": "eslint . && node scripts/verify-seo-meta.cjs && node scripts/verify-noindex.cjs && node scripts/check-broken-links.cjs --strict && vitest run tests/contract/plugin-mcp.test.ts tests/contract/openai-domain-challenge.test.ts",
     "vercel-build": "node scripts/sync-promo.mjs copypastelearn.com && pnpm --filter @copypastelearn/shared build && if [ \"$VERCEL_ENV\" = \"production\" ] || [ \"$MIGRATE_ON_PREVIEW\" = \"1\" ]; then prisma migrate deploy; fi && next build",
     "start": "next start",
     "lint": "eslint .",

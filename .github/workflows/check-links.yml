@@ -1,16 +1,7 @@
 name: Check Broken Links
 
+# On main, check-broken-links --strict runs inside the Vercel build (verify:build).
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'apps/web/content/blog/**'
-      - 'apps/web/src/app/**'
-      - 'apps/web/scripts/check-broken-links.cjs'
-      - 'apps/web/scripts/check-new-internal-links.cjs'
-      - 'apps/web/scripts/_lib.cjs'
-      - '.github/workflows/check-links.yml'
-      - '.github/actions/setup/**'
   pull_request:
     paths:
       - 'apps/web/content/blog/**'
@@ -20,6 +11,7 @@ on:
       - 'apps/web/scripts/_lib.cjs'
       - '.github/workflows/check-links.yml'
       - '.github/actions/setup/**'
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -1,10 +1,11 @@
 name: CI
 
+# main is gated inside the Vercel build (apps/web verify:build runs lint, SEO/noindex
+# checks and the plugin contracts), so this runs on PRs and on demand only.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
