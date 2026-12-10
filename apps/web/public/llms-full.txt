@@ -8,7 +8,7 @@ CopyPasteLearn offers structured video courses. Each course includes lessons, re
 
 ## Courses
 
-All 35 published courses. The first lesson of every course is free to watch without an account.
+All 41 published courses. The first lesson of every course is free to watch without an account.
 
 ### Multi-Tenant Kubernetes with Capsule and vCluster
 URL: https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster
@@ -285,6 +285,20 @@ You will learn to:
 - Start from default deny and allow each flow with NetworkPolicy
 - Decide whether you need a service mesh, with Istio ambient on the same app
 - Let ExternalDNS write DNS records and cert-manager issue certificates for your routes
+
+### Deploy Without Downtime on Kubernetes
+URL: https://www.copypastelearn.com/courses/deploy-without-downtime-on-kubernetes
+Level: Intermediate
+
+Restart, release, reconfigure and drain a Kubernetes app while it serves users, and check a cluster upgrade before you make it, on a kind cluster on your own machine. In the first five lessons, a small load generator counts the requests that fail during each change, zero or the reason why not; the last one counts every send of a mailer, so that each round goes out exactly once.
+
+You will learn to:
+- Close the race between SIGTERM and the Service's endpoints with a preStop sleep and the right grace period
+- Release a slow-starting version with readiness and startup probes, and avoid a liveness probe that kills healthy pods
+- Make node drains wait for each replacement with PodDisruptionBudgets
+- Roll out a setting read at start, and reload a mounted configuration without a restart
+- Run the checks before a cluster upgrade: kubeadm's plan, version skew, deprecated and removed APIs, budgets
+- Stop a CronJob's runs from overlapping, and give replicas one leader with a Lease
 
 ### Run Coding Agents in Production with goose and AGENTS.md
 URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
