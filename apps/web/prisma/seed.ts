@@ -1027,7 +1027,7 @@ async function main() {
       prerequisites: [
         "Basic programming literacy in any language",
         "Git basics (clone, branch, commit, push)",
-        "Working Claude Code access (any tier)",
+        "Claude Code access: a Pro, Max, Ultra, Team or Enterprise plan, or an Anthropic Console account (the free claude.ai plan does not include Claude Code)",
         "A local development environment (macOS / Linux / WSL2)",
       ],
       estimatedDuration: 300,
@@ -1048,7 +1048,7 @@ async function main() {
         {
           label: "Install Claude Code",
           language: "bash",
-          code: "# Install the Claude Code CLI\nnpm install -g @anthropic-ai/claude-code\n\n# Verify the install\nclaude --version\n\n# Sign in (any tier works)\nclaude login",
+          code: "# Install the Claude Code CLI\nnpm install -g @anthropic-ai/claude-code\n\n# Verify the install\nclaude --version\n\n# Sign in: Pro, Max, Ultra, Team or Enterprise plan, or an Anthropic Console account (not the free plan)\nclaude auth login",
         },
         {
           label: "Start your first session",
@@ -1063,7 +1063,6 @@ async function main() {
       ],
       resources: [
         { title: "Claude Code Docs", url: "https://docs.anthropic.com/en/docs/claude-code" },
-        { title: "Workshop Repository", url: "https://github.com/lucab85/Claude-Code-Masterclass" },
       ],
     },
     {

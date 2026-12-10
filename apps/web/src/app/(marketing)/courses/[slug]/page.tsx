@@ -475,7 +475,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
               {modules.length > 1 ? `${modules.length} modules, ` : ""}
               {course.lessons.length}{" "}
               {course.lessons.length === 1 ? "lesson" : "lessons"}
-              {totalDuration > 0 ? `, ${hours > 0 ? `${hours}h ` : ""}${minutes}m of video` : ""}
+              {totalDuration > 0 ? `, ${hours > 0 ? `${hours}h ` : ""}${minutes}m total` : ""}
             </p>
             <div className="space-y-6">
               {modules.map((module) => (
