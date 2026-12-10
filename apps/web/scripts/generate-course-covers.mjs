@@ -56,6 +56,7 @@ const COVERS = [
   { slug: "gitops-helm-kustomize-argo-cd", track: "AI_HOMELAB", title: "GitOps on Your Mac: Helm, Kustomize and Argo CD", command: "kubectl get applications -n argocd" },
   { slug: "kubernetes-corporate-network-ca-registry-oidc", track: "AI_HOMELAB", title: "Kubernetes Behind a Corporate Network", command: "openssl s_client -proxy localhost:3128 -connect" },
   { slug: "kubernetes-traffic-gateway-api-rate-limiting-network-policies", track: "AI_HOMELAB", title: "Kubernetes Traffic: Gateway API, Rate Limiting and Network Policies", command: "kubectl get gateways,httproutes -A" },
+  { slug: "deploy-without-downtime-on-kubernetes", track: "AI_HOMELAB", title: "Deploy Without Downtime on Kubernetes", command: "bin/load result" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
