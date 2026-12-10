@@ -297,7 +297,7 @@ export async function seedCodexCliCourse(prisma: PrismaClient) {
       status: "DRAFT",
       announced: false,
       sortOrder: (last._max.sortOrder ?? 0) + 1,
-      thumbnailUrl: "/images/courses/codex-cli-for-engineers.svg",
+      thumbnailUrl: "/images/courses/codex-cli-for-engineers-v2.svg",
       outcomes: [
         "Sign in to Codex on any machine: with a browser, with a device code on a server that has no browser, or with an API key",
         "Check that a device-code page is the real one before you type a code",

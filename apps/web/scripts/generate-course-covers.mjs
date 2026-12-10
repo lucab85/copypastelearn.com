@@ -12,6 +12,10 @@
  *
  * The seed and the course import set Course.thumbnailUrl to
  * /images/courses/<slug>.svg when that file exists and the course has no cover.
+ *
+ * `file` (optional) names the cover <file>.svg instead of <slug>.svg. Use it when
+ * Cloudflare has cached a 404 for <slug>.svg (a request made before the deploy is
+ * cached for a year): a new name needs no purge. The seed's thumbnailUrl must match.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -47,7 +51,7 @@ const COVERS = [
   { slug: "kamaji-hosted-control-planes", track: "AI_HOMELAB", title: "Kubernetes Control Planes as a Service with Kamaji", command: "kubectl get tcp -n tenants" },
   { slug: "openfeature-feature-flags-java", track: "FOUNDATIONS", title: "Feature Flags Without Lock-In: OpenFeature in Java", command: "./run Details v2_enable" },
   { slug: "legacy-apis-mcp-tools-graphql", track: "AI_AGENTS", title: "Legacy APIs as MCP Tools Through GraphQL", command: "query GetOwnerDetails($id: ID!)" },
-  { slug: "codex-cli-for-engineers", track: "AI_AGENTS", title: "Codex CLI for Engineers", command: "codex login --device-auth" },
+  { slug: "codex-cli-for-engineers", file: "codex-cli-for-engineers-v2", track: "AI_AGENTS", title: "Codex CLI for Engineers", command: "codex login --device-auth" },
   { slug: "kubernetes-troubleshooting", track: "AI_HOMELAB", title: "Kubernetes Troubleshooting: Break It, Read It, Fix It", command: "kubectl events --types=Warning" },
   { slug: "gitops-helm-kustomize-argo-cd", track: "AI_HOMELAB", title: "GitOps on Your Mac: Helm, Kustomize and Argo CD", command: "kubectl get applications -n argocd" },
   { slug: "kubernetes-corporate-network-ca-registry-oidc", track: "AI_HOMELAB", title: "Kubernetes Behind a Corporate Network", command: "openssl s_client -proxy localhost:3128 -connect" },
@@ -94,7 +98,7 @@ ${command ? `  <rect x="0" y="362" width="800" height="88" fill="#131c31"/>
 const force = process.argv.includes("--force");
 fs.mkdirSync(OUT, { recursive: true });
 for (const c of COVERS) {
-  const file = path.join(OUT, `${c.slug}.svg`);
+  const file = path.join(OUT, `${c.file || c.slug}.svg`);
   if (fs.existsSync(file) && !force) continue;
   fs.writeFileSync(file, cover(c));
   console.log(`wrote ${path.relative(process.cwd(), file)}`);
