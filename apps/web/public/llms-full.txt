@@ -8,7 +8,7 @@ CopyPasteLearn offers structured video courses. Each course includes lessons, re
 
 ## Courses
 
-All 35 published courses. The first lesson of every course is free to watch without an account.
+All 41 published courses. The first lesson of every course is free to watch without an account.
 
 ### Multi-Tenant Kubernetes with Capsule and vCluster
 URL: https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster

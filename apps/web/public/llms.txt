@@ -1,12 +1,12 @@
 # CopyPasteLearn
 
-> CopyPasteLearn is an online academy for AI agents, IT automation, DevOps and platform engineering: 35 video courses on Claude Code, MCP, kagent, Kubernetes, Docker, Ansible, Terraform, MLflow, SELinux and a self-hosted AI homelab on a Mac. Founded by Luca Berton.
+> CopyPasteLearn is an online academy for AI agents, IT automation, DevOps and platform engineering: 41 video courses on Claude Code, MCP, kagent, Kubernetes, Docker, Ansible, Terraform, MLflow, SELinux and a self-hosted AI homelab on a Mac. Founded by Luca Berton.
 
 This site's role: the course pages. Each course is a set of video lessons with examples to follow in your own environment, taught by [Luca Berton](https://lucaberton.com/). Interactive labs are temporarily unavailable. The blog supports the courses; Kubernetes how-tos live on Kubernetes Recipes and consulting on Open Empower (see Related sites).
 
 ## Courses
 
-All 35 published courses. The first lesson of every course is free to watch without an account.
+All 41 published courses. The first lesson of every course is free to watch without an account.
 
 - [Multi-Tenant Kubernetes with Capsule and vCluster](https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster): One Kubernetes cluster per team is expensive, and one cluster for everyone is risky. This course builds the two levels in between on your Mac with kind: tenants made of namespaces with Capsule, and virtual clusters with vCluster, running inside a tenant.
 - [Ansible Automation in 30 Minutes](https://www.copypastelearn.com/courses/ansible-quickstart): A crash course in IT automation with Ansible, designed to give you the essential skills to start automating tasks and managing infrastructure in just 30 minutes.
