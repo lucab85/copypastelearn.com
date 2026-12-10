@@ -18,6 +18,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "course:import": "tsx scripts/import-course-package.ts",
+    "course:add-lesson": "tsx scripts/add-lesson.ts",
     "db:studio": "prisma studio",
     "ads:validate": "node scripts/validate-ads-tags.mjs",
     "seo:audit": "node scripts/seo-audit.cjs",

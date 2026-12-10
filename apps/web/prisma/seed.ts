@@ -1037,11 +1037,51 @@ async function main() {
 
   const claudeCodeLessons = [
     {
+      // Dec 10, 2026: the free first lesson, a video (course 34 L1V1); added in production with
+      // `pnpm course:add-lesson` (video on Mux). The text lessons below moved one place down.
+      title: "Install, log in, and fix the errors that stop you",
+      slug: "install-log-in-and-fix-the-errors-that-stop-you",
+      description:
+        "Check a Claude Code installation with claude --version and claude doctor, and see which credential it really uses: a Claude subscription login, or an API key in ANTHROPIC_API_KEY, which wins when both are set. See the same facts in /status. Then three errors that stop most people: subscription access disabled by your organization, claude.ai connectors disabled because an API key is set, and Connection dropped (ECONNRESET) on a company network: HTTPS_PROXY and NO_PROXY, the company certificate authority in the system store or in NODE_EXTRA_CA_CERTS, never NODE_TLS_REJECT_UNAUTHORIZED=0, and one curl to check that the API is reachable. The cheat-sheet entries the video reads are below. The narration is a synthetic voice made from the author's own voice.",
+      sortOrder: 0,
+      durationSeconds: 355,
+      transcript:
+        "Install, log in, and fix the errors that stop you. In this video you'll check a Claude Code installation, see which credential it really uses, and fix the three errors that stop most people.\n\nClaude Code runs in your terminal and calls the model over the network. It needs a credential: a Claude subscription login, or an API key in an environment variable. If both are there, the key is used.\n\nMost errors on day one come from this picture: a policy that blocks one of the two credentials, a key that silently replaces your login, or a network that cuts the connection.\n\nIn this lesson you will check the installation, see which credential is active and which one wins, and fix three common errors. Before you start, you need a terminal and Claude Code installed: claude, dash dash version, prints a version number.\n\nClaude Code is installed, and this is its version. The native installer from the official documentation is one command, and it keeps itself up to date. When something breaks, the version is the first line of a good bug report.\n\nclaude doctor checks the installation: how it was installed, the platform, and whether updates are on. Its full report also lists warnings, each with a fix. Updates are switched off here on purpose, so that this recording stays on one version.\n\nThere are two common ways to sign in. The first is a Claude subscription: claude auth login opens the browser, and your usage counts against your plan. This command hides the second way for a moment, and the status says: not logged in.\n\nThe second way is an API key from the Anthropic Console, in the environment variable ANTHROPIC_API_KEY. You pay for what you use. This shell has one, so the status names the variable, never the key itself.\n\nWhich one wins when you have both? The key. Claude Code looks at cloud providers first, then at tokens and keys in the environment, and at the subscription login last. In an interactive session it asks once before it uses a key that it found.\n\nSo a key forgotten in a shell profile quietly replaces your subscription. This prints the names of the Anthropic variables in your shell, without their values.\n\nInside a session, slash status shows the same facts on one screen: the version, the folder, the credential in use, and the model.\n\nNow three errors that stop people, from the cheat sheet of this lab. The first: your organization has disabled Claude subscription access for Claude Code. Reinstalling does not help, because it is a policy: the subscription login is not allowed there. Use an API key, or ask your admin to enable access.\n\nThe second is the opposite case: connectors are disabled because an API key is set. The key wins over your login, so the connectors of your claude.ai account are not loaded. Unset the variable, remove it from your shell profile, and start Claude Code again.\n\nThe third: an API error that says connection dropped, ECONNRESET. That is the network, not your code and not your account. Retry first. On a company laptop, traffic often has to go through the company proxy: set HTTPS_PROXY to its address, and list the internal hosts that must not use it in NO_PROXY.\n\nIf the proxy inspects the encrypted traffic and its certificate authority is not in your system's trust store, Claude Code says that the certificate comes from an authority it doesn't trust. Ask IT to add the company's certificate authority to the system store, or ask for its file, in PEM format, and point NODE_EXTRA_CA_CERTS at it.\n\nNever set NODE_TLS_REJECT_UNAUTHORIZED to zero: it switches off the certificate check, and then any machine on the way can read your traffic.\n\nAnd this is the check. This 404 is the answer of the API, so the server is reachable. A timeout or a reset means the problem is between you and the server. On a company network, a 403 or a web page can also come from the proxy, not from the API.\n\nSo before you change anything, ask two questions: which credential is active, and does the network reach the server? Each answer is one command away.\n\nIn this lesson you learned that claude doctor and claude auth status answer most setup questions, that an API key in the environment wins over your login, and that a dropped connection is a network problem you can check with one curl.",
+      codeSnippets: [
+        {
+          label: "Install (the official native installer, from the setup page)",
+          language: "bash",
+          code: "Install (macOS, Linux, WSL): curl -fsSL https://claude.ai/install.sh | bash\nInstall (Windows PowerShell): irm https://claude.ai/install.ps1 | iex",
+        },
+        {
+          label: "Commands of this lesson (type /status inside the session)",
+          language: "bash",
+          code: "claude --version\nclaude doctor | grep -E \"^(Running|Platform|Search|Auto-updates)\"\nenv -u ANTHROPIC_API_KEY claude auth status --text\nclaude auth status --text\nenv | grep ANTHROPIC | cut -d= -f1\nclaude --permission-mode manual\ncurl -sS -o /dev/null -w \"%{http_code}\\n\" https://api.anthropic.com",
+        },
+        {
+          label: "Cheat sheet: when it stops you (the entries shown in the video)",
+          language: "text",
+          code: "### \"Your organization has disabled Claude subscription access for Claude Code\"\nCause: your organization does not allow the subscription login in Claude Code.\nFix:   use an API key (export ANTHROPIC_API_KEY), or ask your admin to enable access.\nCheck: claude auth status --text\n\n### \"claude.ai connectors are disabled because ANTHROPIC_API_KEY ... is set\"\nCause: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or an apiKeyHelper wins over your claude.ai login.\nFix:   remove it from the shell, its profile and \"env\" in ~/.claude/settings.json, then start claude again.\nCheck: claude auth status --text   (it must show your claude.ai login, not an API key or a token)\n\n### \"API Error: Connection dropped (ECONNRESET)\"\nCause: the network closed the connection: often a company firewall or proxy.\nFix:   retry; then export HTTPS_PROXY=<the proxy's URL> NO_PROXY=<internal hosts>\n       CA not trusted: IT adds it to the system store, or export NODE_EXTRA_CA_CERTS=<CA file, PEM>\n       never NODE_TLS_REJECT_UNAUTHORIZED=0: it switches off the certificate check\nCheck: curl -sS -o /dev/null -w \"%{http_code}\\n\" https://api.anthropic.com\n       (an answer from the API, such as 404, means the server is reachable; behind a company proxy a 403 or an\n       HTML page can come from the proxy: curl -sI https://api.anthropic.com shows who answered; a timeout or a\n       reset is your network)\n       curl works but claude fails: look at ANTHROPIC_BASE_URL and the \"env\" block of ~/.claude/settings.json;\n       on macOS look for old VPN interfaces (ifconfig, utun); quit Docker Desktop and try again\n\n### \"Unable to connect to API: Self-signed certificate detected (SELF_SIGNED_CERT_IN_CHAIN)\"\nCause: a proxy that inspects TLS uses a company CA that your system does not trust yet.\nFix:   ask IT to add the company CA to the system certificate store, or export NODE_EXTRA_CA_CERTS=<the company\n       CA file, PEM>, then start claude again. Never NODE_TLS_REJECT_UNAUTHORIZED=0.",
+        },
+        {
+          label: "Cheat sheet: which credential wins",
+          language: "text",
+          code: "1. A cloud provider (Bedrock, Vertex AI, Foundry), when configured\n2. `ANTHROPIC_AUTH_TOKEN`\n3. `ANTHROPIC_API_KEY`\n4. `apiKeyHelper` in the settings\n5. `CLAUDE_CODE_OAUTH_TOKEN`\n6. An Anthropic profile or federation credential (the `ant` CLI, Workload Identity Federation). A profile from\n   `ant auth login` ranks here only when `ANTHROPIC_PROFILE` names it; otherwise it ranks below your subscription login\n7. The subscription login from `claude auth login` or `/login`\n\nA signed-in Claude apps gateway session outranks this whole list, cloud providers included. While it is signed in,\nClaude Code does not use the token, the key, `apiKeyHelper` or profiles.\n\nAn API key left in your shell profile is used instead of your subscription. Check with `claude auth status --text`.",
+        },
+      ],
+      resources: [
+        { title: "Claude Code docs: set up Claude Code", url: "https://code.claude.com/docs/en/setup" },
+        { title: "Claude Code docs: authentication", url: "https://code.claude.com/docs/en/authentication" },
+        { title: "Claude Code docs: network configuration (proxy and certificates)", url: "https://code.claude.com/docs/en/network-config" },
+        { title: "Claude Code docs: errors", url: "https://code.claude.com/docs/en/errors" },
+      ],
+    },
+    {
       title: "Welcome, Setup & the AI-First Mindset",
       slug: "setup-ai-first-mindset",
       description:
         "Install and configure Claude Code for real development. Set up a clean AI coding workspace and run your first guided session — delegating a complete task instead of micro-managing the AI.",
-      sortOrder: 0,
+      sortOrder: 1,
       durationSeconds: 600,
       transcript:
         "Most developers use AI as autocomplete: copy a prompt, get some code, fix the errors, repeat. That's a crutch, not a workflow. In this module we install Claude Code, configure it for serious work, and set the AI-first mindset: you describe the outcome, Claude plans and executes, and you review. By the end you'll have a configured AI coding workspace and your first guided run under your belt.",
@@ -1071,7 +1111,7 @@ async function main() {
       slug: "prompting-like-a-tech-lead",
       description:
         "Write delegation-grade prompts that hand off whole tasks. Build a CLI Task Manager by describing intent, constraints, and acceptance criteria — not line-by-line instructions.",
-      sortOrder: 1,
+      sortOrder: 2,
       durationSeconds: 720,
       transcript:
         "A tech lead doesn't dictate every line — they set context, constraints, and acceptance criteria, then review. We'll apply that to Claude Code. You'll build a CLI Task Manager by writing a 'big prompt' that specifies behavior, edge cases, and how you'll verify it. The skill is precision of intent, not micromanagement.",
@@ -1095,7 +1135,7 @@ async function main() {
       slug: "project-context-claude-md",
       description:
         "Author a CLAUDE.md 'brain file' that gives Claude durable project context — conventions, commands, architecture, and guardrails — so output stays consistent across sessions.",
-      sortOrder: 2,
+      sortOrder: 3,
       durationSeconds: 660,
       transcript:
         "The secret to consistent AI output is a project brain file. CLAUDE.md lives in your repo and tells Claude how this codebase works: the stack, the conventions, the commands to build and test, and the things it must never do. We'll write one for a real repo and watch the quality of generated code jump.",
@@ -1120,7 +1160,7 @@ async function main() {
       slug: "best-of-n-prompting",
       description:
         "Generate multiple candidate solutions, compare them against your criteria, and pick the best. Apply Best-of-N to build a Notes App API and choose the cleanest implementation.",
-      sortOrder: 3,
+      sortOrder: 4,
       durationSeconds: 780,
       transcript:
         "Best-of-N means you don't accept the first answer — you generate several and choose. We'll ask Claude for multiple implementation approaches for a Notes App API, evaluate them against tradeoffs you care about, and have Claude implement the winner. This single habit dramatically raises the quality ceiling of AI-assisted work.",
@@ -1149,7 +1189,7 @@ async function main() {
       slug: "testing-debugging-self-review",
       description:
         "Generate a test suite, deliberately find and fix AI-introduced bugs, and author your own Code Review Rubric to verify AI output rigorously.",
-      sortOrder: 4,
+      sortOrder: 5,
       durationSeconds: 720,
       transcript:
         "AI-generated code can be subtly wrong. In this module you'll have Claude generate a pytest suite, then hunt for two real bugs and fix them. Most importantly, you'll write your own Code Review Rubric — a checklist you apply to every AI change so verification is systematic, not vibes.",
@@ -1177,7 +1217,7 @@ async function main() {
       slug: "git-workflows-safe-ai-dev",
       description:
         "Use feature branches to experiment safely with AI. Generate a clean commit message and a PR description, keeping main always shippable.",
-      sortOrder: 5,
+      sortOrder: 6,
       durationSeconds: 600,
       transcript:
         "Safe AI development means main is never at risk. We'll work on a feature branch, let Claude make changes, then have it generate a Conventional Commit message and a PR description that explains the what and the why. Branch discipline turns 'prompt-and-pray' into controlled, reviewable change.",
@@ -1205,7 +1245,7 @@ async function main() {
       slug: "multimodal-screenshot-to-ui",
       description:
         "Turn a wireframe or screenshot into functional code. Use multimodal prompts to render a single-page dashboard UI that matches a reference image.",
-      sortOrder: 6,
+      sortOrder: 7,
       durationSeconds: 780,
       transcript:
         "Claude Code can see. Drop in a screenshot or a hand-drawn wireframe and it will produce matching markup and styling. We'll convert a dashboard wireframe into a working single-page UI, then iterate on spacing, states, and responsiveness — all from the image plus a few words of guidance.",
@@ -1233,7 +1273,7 @@ async function main() {
       slug: "refactoring-documentation-at-scale",
       description:
         "Refactor a module under explicit constraints, then have Claude produce handoff documentation — HANDOFF.md and ARCHITECTURE.md — so the change is safe to hand to a teammate.",
-      sortOrder: 7,
+      sortOrder: 8,
       durationSeconds: 660,
       transcript:
         "Refactoring with AI is powerful but risky without guardrails. We'll refactor a module while pinning behavior with tests, then generate the documentation a teammate actually needs: a HANDOFF.md describing what changed and why, and an ARCHITECTURE.md describing the module's shape. Good docs are how AI speed becomes team speed.",
@@ -1261,7 +1301,7 @@ async function main() {
       slug: "commands-hooks-reusable-workflows",
       description:
         "Capture your best workflows as reusable assets. Author a Claude Skill (SKILL.md) and a custom slash command so the whole team gets the same high-quality output.",
-      sortOrder: 8,
+      sortOrder: 9,
       durationSeconds: 720,
       transcript:
         "The workflows you keep repeating should become reusable artifacts. We'll author a Claude Skill — a SKILL.md that packages a workflow with instructions Claude follows on demand — and a custom slash command. This is how you turn personal productivity into a team-wide command library.",
@@ -1292,7 +1332,7 @@ async function main() {
       slug: "production-readiness",
       description:
         "Produce a 5-axis production readiness report on a project you built — security, reliability, performance, observability, and deployment — turning a prototype into something you'd actually ship.",
-      sortOrder: 9,
+      sortOrder: 10,
       durationSeconds: 660,
       transcript:
         "Generating code is the easy part — shipping it safely is the job. In this capstone you'll have Claude produce a 5-axis production readiness report on one of your earlier projects: security, reliability, performance, observability, and deployment. You leave with a concrete action plan, not just a working demo.",
