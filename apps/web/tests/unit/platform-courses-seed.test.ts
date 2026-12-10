@@ -67,8 +67,10 @@ describe.each(SEEDS)("$name course seed", ({ seed, track, count }) => {
     expect(c.create.track).toBe(track);
     expect(c.create.sortOrder).toBe(13);
     const slug = String(c.create.slug);
-    expect(fs.existsSync(path.join(__dirname, "../../public/images/courses", `${slug}.svg`))).toBe(true);
-    expect(c.create.thumbnailUrl).toBe(`/images/courses/${slug}.svg`);
+    // <slug>.svg, or <slug>-v2.svg when Cloudflare cached a 404 for the first name (generate-course-covers.mjs `file`)
+    const thumb = String(c.create.thumbnailUrl);
+    expect(thumb).toMatch(new RegExp(`^/images/courses/${slug}(-v\\d+)?\\.svg$`));
+    expect(fs.existsSync(path.join(__dirname, "../../public", thumb))).toBe(true);
     // the narration is a synthetic voice of the author: said on the course page (STANDARD.md)
     expect(String(c.create.description)).toMatch(/synthetic voice made from the author's own voice/);
     expect((c.create.outcomes as string[]).length).toBeGreaterThanOrEqual(5);
