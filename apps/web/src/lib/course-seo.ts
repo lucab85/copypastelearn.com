@@ -99,7 +99,12 @@ export const COURSE_SEO: Readonly<Record<string, CourseSeo>> = {
       {
         question: "What do I need before I start the Claude Code Masterclass?",
         answer:
-          "Basic programming in any language, Git basics (clone, branch, commit, push), working Claude Code access on any tier, and a local development environment on macOS, Linux or WSL2.",
+          "Basic programming in any language, Git basics (clone, branch, commit, push), Claude Code with a Pro, Max, Ultra, Team or Enterprise plan or an Anthropic Console account (the free claude.ai plan does not include Claude Code), and a local development environment on macOS, Linux or WSL2.",
+      },
+      {
+        question: "Is the Claude Code Masterclass affiliated with Anthropic?",
+        answer:
+          "No. This course is independent. It is not affiliated with, sponsored by or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.",
       },
     ],
   },
