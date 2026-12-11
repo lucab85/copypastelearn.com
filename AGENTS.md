@@ -1,0 +1,10 @@
+# AI agent workflow — copypastelearn.com
+
+- Treat main as read-only. One task, one branch, one worktree. From the primary checkout run `pnpm writer:create <task-slug>` and open your agent in the printed directory.
+- Check existing content in `apps/web/content/blog` and open editorial PRs before assigning work. Coordinate overlapping tasks and shared configuration edits. Git worktrees are local isolation, not distributed locks or security sandboxes.
+- Use this repository's own dependencies, build and CI; do not symlink writable project installations, caches or generated output between tasks or sites. Never share credentials between websites.
+- Preserve URLs, redirects, canonical metadata, JSON-LD and the current application architecture. Respect this site's content schema and validators; do not copy Astro-specific flags blindly.
+- Review `git status --short`, stage only assigned files with `git add -- <paths>`, and review the staged diff. Never use `git add -A`, force push, or discard another writer's work. Run the existing relevant checks (pnpm lint; pnpm --filter @copypastelearn/web run verify:build) before committing; report failures rather than bypassing them. Do not execute deployment, migration or destructive commands unless specifically authorized.
+- Commit to the task branch, push that branch (not main), and open a PR. Do not merge your own PR without the owner's authorization. Local instructions cannot enforce server-side branch protection.
+- Stop the agent before cleanup. From another checkout use `pnpm writer:list` and `pnpm writer:finish <task-slug>`. Finish never force-removes or deletes the local branch and refuses uncommitted changes, unknown ignored files such as .env, and unverified commits. If a squash merge deleted the original remote branch, verify the PR manually and retain the local branch rather than force-removing.
+- CopyPasteLearn: preserve authentication, entitlement, commerce and Prisma migration boundaries. Do not run production migrations or set production deployment environment variables in a local test; use local fixtures and existing contract tests.
