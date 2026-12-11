@@ -160,7 +160,7 @@ async function mux<T>(method: string, url: string, body?: unknown): Promise<T> {
   return ((await res.json()) as { data: T }).data;
 }
 
-async function uploadToMux(
+export async function uploadToMux(
   file: string,
   policy: "signed" | "public",
   passthrough: string,
