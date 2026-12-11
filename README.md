@@ -168,3 +168,19 @@ Full step-by-step guide: [`deploy/ORACLE_CLOUD.md`](deploy/ORACLE_CLOUD.md)
 ## License
 
 Private — All rights reserved.
+
+## Independent editorial worktrees
+
+Use one checkout per agent/task rather than sharing a working directory:
+
+```bash
+pnpm writer:create new-guide
+pnpm writer:list
+# Open the printed sibling directory in your agent.
+# Stage only assigned files, run the site's existing checks, commit,
+# push the task branch and open a PR into main.
+# Stop the agent, then from the primary checkout:
+pnpm writer:finish new-guide
+```
+
+The local helper creates `content/<task-slug>` from freshly fetched origin/main. It protects the primary checkout and preserves the local branch at cleanup. Unknown ignored files (including local secrets) block cleanup; known disposable caches may be removed. It does not impose remote branch protection or prevent two independent machines choosing the same assignment. See AGENTS.md. Run `pnpm test:writer` for temporary-repository integration tests. No shared toolkit dependency is required.

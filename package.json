@@ -2,6 +2,10 @@
   "name": "copypastelearn",
   "private": true,
   "scripts": {
+    "writer:create": "node scripts/writer-worktree.cjs create",
+    "writer:list": "node scripts/writer-worktree.cjs list",
+    "writer:finish": "node scripts/writer-worktree.cjs finish",
+    "test:writer": "node --test scripts/writer-worktree.test.cjs",
     "dev": "turbo dev",
     "build": "turbo build",
     "lint": "turbo lint",

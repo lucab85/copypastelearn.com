@@ -31,21 +31,30 @@ export interface BlogPost {
   excerpt?: string;
 }
 
+// Opt in only around next build, where checked-in blog sources are immutable.
+// Keep dev and ordinary runtime reads fresh, and never cache a synthesized date.
+let buildSnapshot: { dir: string; posts: BlogPost[] } | undefined;
+
 export function getAllPosts(): BlogPost[] {
-  if (!fs.existsSync(getPostsDir())) return [];
+  const dir = getPostsDir();
+  const canSnapshot = process.env.BLOG_BUILD_SNAPSHOT === "1" && process.env.NODE_ENV === "production";
+  if (canSnapshot && buildSnapshot?.dir === dir) return structuredClone(buildSnapshot.posts);
+  if (!fs.existsSync(dir)) return [];
+  let stableDates = true;
 
   const files = fs
-    .readdirSync(getPostsDir())
+    .readdirSync(dir)
     .filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
 
   const posts = files
     .map((filename) => {
       const slug = filename.replace(/\.mdx?$/, "");
-      const raw = fs.readFileSync(path.join(getPostsDir(), filename), "utf-8");
+      const raw = fs.readFileSync(path.join(dir, filename), "utf-8");
       const { data, content } = matter(raw);
 
       // Skip drafts
       if (data.draft) return null;
+      if (data.date == null) stableDates = false;
 
       return {
         slug,
@@ -66,6 +75,7 @@ export function getAllPosts(): BlogPost[] {
 
   // Sort by date descending
   posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  if (canSnapshot && stableDates) buildSnapshot = { dir, posts: structuredClone(posts) };
   return posts;
 }
 
