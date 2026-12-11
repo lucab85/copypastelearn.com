@@ -53,7 +53,7 @@ You will learn to:
 URL: https://www.copypastelearn.com/courses/docker-troubleshooting
 Level: Intermediate
 
-Break a small Compose app on purpose eight times, read each failure where Docker reports it, and prove each fix. Each lesson breaks the app with one command, reads a container failure in a fixed order (its status, its logs, the state that docker inspect keeps, then the project as Docker Compose reads it) and a failed deploy, build or pull from the errors it prints, then fixes it and proves the fix, on Docker on your own machine.
+Break a small Compose app on purpose eight times, read each failure where Docker reports it, and prove each fix. Each lesson breaks the app with one command, reads every container failure in a fixed order (its status, its logs, the state that docker inspect keeps, then the project as Docker Compose reads it) and every failed deploy, build or pull from the errors it prints, then fixes it and proves the fix, on Docker on your own machine.
 
 You will learn to:
 - Read any container failure in the same order: status, logs, state, then the configuration
