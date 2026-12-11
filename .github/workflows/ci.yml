@@ -32,6 +32,9 @@ jobs:
       - name: TypeScript
         run: pnpm -r exec tsc --noEmit
 
+      - name: Blog snapshot regression tests
+        run: pnpm --filter @copypastelearn/web exec vitest run tests/unit/blog-snapshot.test.ts
+
       - name: SEO meta verification
         run: pnpm --filter @copypastelearn/web run seo:verify-meta
 
