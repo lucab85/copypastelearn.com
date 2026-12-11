@@ -8,7 +8,7 @@ CopyPasteLearn offers structured video courses. Each course includes lessons, re
 
 ## Courses
 
-All 41 published courses. The first lesson of every course is free to watch without an account.
+All 42 published courses. The first lesson of every course is free to watch without an account.
 
 ### Multi-Tenant Kubernetes with Capsule and vCluster
 URL: https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster
@@ -48,6 +48,20 @@ You will learn to:
 - Manage container networking and volumes
 - Use Docker Compose for multi-container apps
 - Apply best practices for production containers
+
+### Docker Troubleshooting: Break It, Read It, Fix It
+URL: https://www.copypastelearn.com/courses/docker-troubleshooting
+Level: Intermediate
+
+Break a small Compose app on purpose eight times, read every failure in the same order and prove each fix. Each lesson breaks the app with one command, reads the failure through the container's status, its logs, the state that docker inspect keeps and the project as Docker Compose reads it, then fixes it and proves the fix, on Docker on your own machine.
+
+You will learn to:
+- Read any container failure in the same order: status, logs, state, then the configuration
+- Read the exit codes 1, 126, 127, 137 and 139, and find the cause when a container never started
+- Tell a container killed for memory from a stop that ran out of time
+- Find the line ending that hides a script's interpreter, and build one image for arm64 and amd64
+- Read a failed Compose deploy, a missing network, a port held by another container and a name that does not resolve
+- Read the first error of a failed build, and tell the three kinds of failed pulls apart
 
 ### OpenClaw: Your First AI Agent
 URL: https://www.copypastelearn.com/courses/openclaw-agent
