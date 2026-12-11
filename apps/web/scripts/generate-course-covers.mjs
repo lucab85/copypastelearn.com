@@ -58,6 +58,7 @@ const COVERS = [
   { slug: "kubernetes-traffic-gateway-api-rate-limiting-network-policies", track: "AI_HOMELAB", title: "Kubernetes Traffic: Gateway API, Rate Limiting and Network Policies", command: "kubectl get gateways,httproutes -A" },
   { slug: "deploy-without-downtime-on-kubernetes", file: "deploy-without-downtime-on-kubernetes-v2", track: "AI_HOMELAB", title: "Deploy Without Downtime on Kubernetes", command: "bin/load result" },
   { slug: "docker-troubleshooting", track: "FOUNDATIONS", title: "Docker Troubleshooting", command: "docker inspect -f '{{.State.ExitCode}}' shop-api-1" },
+  { slug: "hermes-agent-in-production", track: "AI_HOMELAB", title: "Hermes Agent in Production", command: "kubectl rollout status deployment/hermes" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
