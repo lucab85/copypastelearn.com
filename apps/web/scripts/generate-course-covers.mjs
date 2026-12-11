@@ -57,6 +57,7 @@ const COVERS = [
   { slug: "kubernetes-corporate-network-ca-registry-oidc", track: "AI_HOMELAB", title: "Kubernetes Behind a Corporate Network", command: "openssl s_client -proxy localhost:3128 -connect" },
   { slug: "kubernetes-traffic-gateway-api-rate-limiting-network-policies", track: "AI_HOMELAB", title: "Kubernetes Traffic: Gateway API, Rate Limiting and Network Policies", command: "kubectl get gateways,httproutes -A" },
   { slug: "deploy-without-downtime-on-kubernetes", file: "deploy-without-downtime-on-kubernetes-v2", track: "AI_HOMELAB", title: "Deploy Without Downtime on Kubernetes", command: "bin/load result" },
+  { slug: "docker-troubleshooting", track: "FOUNDATIONS", title: "Docker Troubleshooting", command: "docker inspect -f '{{.State.ExitCode}}' shop-api-1" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
