@@ -19,7 +19,7 @@ export const hermesProductionLessons = [
   {
     title: "When Hermes stops answering: a troubleshooting order",
     slug: "when-hermes-stops-answering-a-troubleshooting-order",
-    description: "An agent and its morning job stop answering. A one-shot prompt waits, then Hermes gives up on purpose: the provider has been unresponsive for several attempts in a row. Follow four checks in a fixed order. First, what Hermes says: its log names stale streams, a first chunk that never came, and the limit behind them, nine hundred seconds by default for a local provider. Second, the provider without Hermes: it lists its model, yet a short chat request times out with zero bytes, while Ollama answers the same request at once. Third, the scheduler: the gateway runs, the job fired and failed with the same message, and after the fix it runs again now. Fourth, the memory that decides how fast a local model answers. `bin/lab verify unresponsive` proves it. The narration is a synthetic voice made from the author's own voice.",
+    description: "An agent and its morning job stop answering. A one-shot prompt waits, then Hermes gives up on purpose: the provider has been unresponsive for several attempts in a row. Follow four checks in a fixed order. First, what Hermes says: its log names stale streams, no chunk of an answer within the limit (here not even the first one), and the limit behind them, nine hundred seconds by default for a local provider. Second, the provider without Hermes: it lists its model, yet a short chat request times out with zero bytes, while Ollama answers the same request at once. Third, the scheduler: the lab's gateway runs, so the job can fire on schedule; its last run failed with the same message, and after the fix it runs again now. Fourth, the memory that decides how fast a local model answers. `bin/lab verify unresponsive` proves it. The narration is a synthetic voice made from the author's own voice.",
     sortOrder: 0,
     codeSnippets: [
       {
@@ -34,8 +34,16 @@ export const hermesProductionLessons = [
         url: "https://www.copypastelearn.com/downloads/hermes-ops.zip",
       },
       {
-        title: "Hermes Agent docs: FAQ",
-        url: "https://hermes-agent.nousresearch.com/docs/reference/faq",
+        title: "Hermes Agent docs: API timeouts and stale streams",
+        url: "https://hermes-agent.nousresearch.com/docs/user-guide/configuration#api-timeouts",
+      },
+      {
+        title: "Hermes Agent docs: cron troubleshooting",
+        url: "https://hermes-agent.nousresearch.com/docs/guides/cron-troubleshooting",
+      },
+      {
+        title: "Hermes Agent docs: profiles",
+        url: "https://hermes-agent.nousresearch.com/docs/user-guide/profiles",
       },
       {
         title: "Luca Berton: Hermes Agent troubleshooting",
@@ -50,7 +58,7 @@ export const hermesProductionLessons = [
   {
     title: "Hermes on Kubernetes",
     slug: "hermes-on-kubernetes",
-    description: "Deploy the official Hermes image on a kind cluster: a volume claim for everything Hermes keeps, a first config file that points at the local model, a Deployment with the strategy Recreate, so that two gateways never write to one volume, an init container that makes the data folder private, because Hermes refuses one that others can write, a startup and a liveness probe on the health endpoint, and memory limits. The API key goes into a Secret. A prompt from inside the pod is answered by the model on the Mac, and a scheduled job is saved on the volume. Then upgrade from v0.23.6 to v1.0.0 by changing one tag: the new release runs, and the job is still there. `bin/lab verify kubernetes` proves it.",
+    description: "Deploy the official Hermes image on a kind cluster: a volume claim for everything Hermes keeps, a first config file that points at the local model, a Deployment with the strategy Recreate, so that an upgrade never runs two gateways on one volume, an init container that makes the data folder writable only by its owner, because Hermes refuses one that others can write, a startup and a liveness probe on the health endpoint, and memory limits. The API key goes into a Secret. A prompt from inside the pod is answered by the model on the Mac, and a scheduled job is saved on the volume. Then upgrade from v0.23.6 to v1.0.0 by changing one tag: the new release runs, and the job is still there. `bin/lab verify kubernetes` proves it.",
     sortOrder: 1,
     codeSnippets: [
       {
@@ -80,6 +88,10 @@ export const hermesProductionLessons = [
         title: "Kubernetes: persistent volumes",
         url: "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
       },
+      {
+        title: "Kubernetes: init containers",
+        url: "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+      },
     ],
   },
   {
@@ -100,23 +112,23 @@ export const hermesProductionLessons = [
         url: "https://www.copypastelearn.com/downloads/hermes-ops.zip",
       },
       {
-        title: "Hermes Agent docs: memory",
-        url: "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory",
+        title: "Hermes Agent docs: fallback providers",
+        url: "https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers",
       },
       {
         title: "Hermes Agent docs: cron",
         url: "https://hermes-agent.nousresearch.com/docs/user-guide/features/cron",
       },
       {
-        title: "Hermes Agent docs: configuration",
-        url: "https://hermes-agent.nousresearch.com/docs/user-guide/configuration",
+        title: "Hermes Agent docs: script-only cron jobs",
+        url: "https://hermes-agent.nousresearch.com/docs/guides/cron-script-only",
       },
     ],
   },
   {
     title: "Updates and backups",
     slug: "updates-and-backups",
-    description: "Back up a Hermes agent on Kubernetes with its own command, copy the zip out of the cluster, and see what it holds: the configuration, the sessions, the jobs, and the keys, so the backup needs the same care as the keys. Upgrade to a new release with one changed tag. Then an accident removes the morning job, and you run the restore drill: Hermes refuses to import while a gateway owns its data, so the gateway goes to zero, a maintenance pod on the same volume imports the backup, and the gateway comes back with the job restored. `bin/lab verify upgrade` proves it.",
+    description: "Back up a Hermes agent on Kubernetes with its own command, copy the zip out of the cluster, and see what it holds: the configuration, the sessions, the jobs and the `.env` file where Hermes keeps the keys you save with it, so the backup is stored like a secret. The API key that comes from the Kubernetes Secret is not in it and needs its own backup. Upgrade to a new release with one changed tag. Then an accident removes the morning job, and you run the restore drill: Hermes refuses to import while a gateway owns its data, so the gateway goes to zero, a maintenance pod on the same volume imports the backup, and the gateway comes back with the job restored. `bin/lab verify upgrade` proves it.",
     sortOrder: 3,
     codeSnippets: [
       {
@@ -135,12 +147,12 @@ export const hermesProductionLessons = [
         url: "https://github.com/NousResearch/hermes-agent/releases",
       },
       {
-        title: "Hermes Agent docs: profiles",
-        url: "https://hermes-agent.nousresearch.com/docs/user-guide/profiles",
+        title: "Hermes Agent docs: hermes backup (CLI reference)",
+        url: "https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-backup",
       },
       {
-        title: "Kubernetes: init containers",
-        url: "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/",
+        title: "Hermes Agent docs: backup and transfer",
+        url: "https://hermes-agent.nousresearch.com/docs/user-guide/backup-and-transfer",
       },
     ],
   },
@@ -155,7 +167,7 @@ export async function seedHermesProductionCourse(prisma: PrismaClient) {
       title: "Hermes Agent in Production",
       slug: HERMES_PRODUCTION_COURSE_SLUG,
       description:
-        "Hermes Agent is easy to start on a laptop. Keeping it answering is another job: one morning the agent replies that the provider has been unresponsive, a scheduled job has failed for a week without anyone noticing, or an upgrade leaves you wondering whether your sessions and jobs survived. This course takes the agent from \"it runs\" to \"it keeps running, and I can fix it\".\n\nIt starts with a fixed troubleshooting order that you can use on any Hermes install: read what Hermes says and what its log says, ask the provider directly without Hermes in between, check the scheduler that runs the jobs, and check the memory that decides how fast a local model answers. Then you run Hermes on Kubernetes from the official image, with its key in a Secret, its state on a volume and health probes, and you upgrade it by changing one tag. Finally you size the machine, give the agent and its jobs a fallback provider, watch it with a job that needs no model, and practise the part most backups never get: a restore.\n\nEverything runs on your own machine, with a local model served by Ollama: no account, no API key, no cost per answer. The starter repository, hermes-ops, holds `bin/lab`, which prepares each lesson with `bin/lab start <scenario>` and checks its result with `bin/lab verify <scenario>`. On the Mac the lab works in a Hermes profile of its own, `lab`, so your own Hermes setup is never touched. To show a provider that hangs without waiting for a real outage, the lab ships a stand-in that accepts requests and never answers.\n\nThe lessons were verified with Hermes Agent v0.23.1 (the official installer) on the Mac, the official image `nousresearch/hermes-agent` at v0.23.6 and v1.0.0 on a kind cluster (kind v0.33.0, Kubernetes 1.37), and Ollama with gemma4:e4b at a 64K context. The narration is a synthetic voice. A final assessment and a hands-on lab, the rescue of an agent whose provider hangs, close the course.\n\nThe narration is a synthetic voice made from the author's own voice.",
+        "Hermes Agent is easy to start on a laptop. Keeping it answering is another job: one morning the agent replies that the provider has been unresponsive, a scheduled job has failed for a week without anyone noticing, or an upgrade leaves you wondering whether your sessions and jobs survived. This course takes the agent from \"it runs\" to \"it keeps running, and I can fix it\".\n\nIt starts with a fixed troubleshooting order that you can use on any Hermes install: read what Hermes says and what its log says, ask the provider directly without Hermes in between, check the scheduler that runs the jobs, and check the memory that decides how fast a local model answers. Then you run Hermes on Kubernetes from the official image, with its key in a Secret, its state on a volume and health probes, and you upgrade it by changing one tag. Finally you size the machine, give the agent and its jobs a fallback provider, watch it with a job that needs no model, and practise the part most backups never get: a restore.\n\nEverything runs on your own machine, with a local model served by Ollama: no account, no API key, no cost per answer. The starter repository, hermes-ops, holds `bin/lab`, which prepares each lesson with `bin/lab start <scenario>` and checks its result with `bin/lab verify <scenario>`. On the Mac the lab works in a Hermes profile of its own, `lab`, which it creates: its own configuration, keys, sessions, logs and jobs, and a gateway of its own, so the lab never changes your other profiles and never starts or stops your own gateway. If you already have a profile named `lab`, `bin/lab` stops and asks you to rename it first. `bin/lab reset` resets only that profile, and the lab never deletes a backup or an export that you write into the starter folder. To show a provider that hangs without waiting for a real outage, the lab ships a stand-in that accepts requests and never answers.\n\nThe lessons were verified with Hermes Agent v0.23.1 (the official installer) on the Mac, the official image `nousresearch/hermes-agent` at v0.23.6 and v1.0.0 on a kind cluster (kind v0.33.0, Kubernetes 1.37), and Ollama with gemma4:e4b at a 64K context. The narration is a synthetic voice. A final assessment and a hands-on lab, the rescue of an agent whose provider hangs, close the course.\n\nThe narration is a synthetic voice made from the author's own voice.",
       difficulty: "INTERMEDIATE",
       track: "AI_HOMELAB",
       status: "DRAFT",
@@ -176,12 +188,13 @@ export async function seedHermesProductionCourse(prisma: PrismaClient) {
       ],
       prerequisites: [
         "Hermes Agent, from the official installer",
-        "Ollama with a model that has a 64K context (the lessons use gemma4:e4b with `num_ctx 65536`, about 10 GB of memory)",
-        "For the Kubernetes lessons: Docker with about 4 CPUs and 8 GB of memory for it, kind 0.33 or newer, kubectl 1.37",
-        "curl and Python 3; macOS or Linux",
+        "Ollama with the model `gemma4-hermes`, the name the starter's files use: gemma4:e4b with a 64K context, about 10 GB of memory. Create it once: `ollama pull gemma4:e4b`, then `printf 'FROM gemma4:e4b\\nPARAMETER num_ctx 65536\\n' > Modelfile` and `ollama create gemma4-hermes -f Modelfile`. In the starter folder, `bin/lab preflight` checks it.",
+        "For the Kubernetes lessons: Colima with about 4 CPUs, 8 GB of memory and 10 GB of free disk for its VM (the two Hermes images), kind 0.33 or newer, kubectl 1.37. The first config file points the pod at `http://192.168.5.2:11434/v1`, the address where pods on Colima reach Ollama on the Mac; only Colima was tested. With Docker Desktop, change `base_url` in `k8s/config.yaml` to `http://host.docker.internal:11434/v1` before you apply it.",
+        "A Mac with curl and Python 3: the lessons were verified on macOS. The upgrade step uses macOS's `sed -i ''` (with GNU sed, type `sed -i 's/v0.23.6/v1.0.0/' k8s/deployment.yaml`), and lesson 1 reads free memory with `memory_pressure` (on Linux, `free -h`)",
+        "Internet access the first time: the model, the installer and the two Hermes images are downloaded once",
         "Basic Hermes use (a prompt, the config file) and basic kubectl (get, apply, rollout)",
       ],
-      estimatedDuration: 18,
+      estimatedDuration: 19,
     },
   });
 
