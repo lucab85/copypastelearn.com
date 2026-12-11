@@ -53,12 +53,12 @@ You will learn to:
 URL: https://www.copypastelearn.com/courses/docker-troubleshooting
 Level: Intermediate
 
-Break a small Compose app on purpose eight times, read every failure in the same order and prove each fix. Each lesson breaks the app with one command, reads the failure through the container's status, its logs, the state that docker inspect keeps and the project as Docker Compose reads it, then fixes it and proves the fix, on Docker on your own machine.
+Break a small Compose app on purpose eight times, read each failure where Docker reports it, and prove each fix. Each lesson breaks the app with one command, reads a container failure in a fixed order (its status, its logs, the state that docker inspect keeps, then the project as Docker Compose reads it) and a failed deploy, build or pull from the errors it prints, then fixes it and proves the fix, on Docker on your own machine.
 
 You will learn to:
 - Read any container failure in the same order: status, logs, state, then the configuration
 - Read the exit codes 1, 126, 127, 137 and 139, and find the cause when a container never started
-- Tell a container killed for memory from a stop that ran out of time
+- Tell a container killed for memory from a stop that ran out of time, and make process 1 the program
 - Find the line ending that hides a script's interpreter, and build one image for arm64 and amd64
 - Read a failed Compose deploy, a missing network, a port held by another container and a name that does not resolve
 - Read the first error of a failed build, and tell the three kinds of failed pulls apart

@@ -28,7 +28,7 @@ export const dockerTroubleshootingLessons = [
         code: "# Release 1.4: hardening. Nothing in the web front's image may change at run time.\nservices:\n  web:\n    read_only: true\n    tmpfs:\n      - /var/cache/nginx\n      - /run",
       },
       {
-        label: "start.sh",
+        label: "api/start.sh",
         language: "bash",
         code: "#!/bin/sh\n# Start the api with an empty spool folder.\nset -e\nfind /app/spool -mindepth 1 -delete\nexec python /app/api.py",
       },
@@ -56,7 +56,7 @@ export const dockerTroubleshootingLessons = [
   {
     title: "Why did my container stop? Exit codes 1, 126, 127, 137, 139",
     slug: "why-did-my-container-stop-exit-codes-1-126-127-137-139",
-    description: "`bin/lab break exit-codes` gives the api a setting with a note inside its quotes, and makes the visit report run with every start, from a new script. The api restarts with exit code 1: its log names the setting, and `docker compose config` shows that the note is part of the value. The report stays Created: it never started, so its state holds the exit code 126 and the reason, permission denied. Restore the execute bit, meet the next code, 127, curl not found in an Alpine image, and add curl to the image. Two one-line containers show 139, a segmentation fault, and 137, a kill, and the rule behind them: above 128, subtract 128 to get the signal. Prove it with `bin/lab verify exit-codes`.",
+    description: "`bin/lab break exit-codes` gives the api a setting with a note inside its quotes, and makes the visit report run with every start, from a new script. The api restarts with exit code 1: its log names the setting, and `docker compose config` shows that the note is part of the value. The report stays Created: it never started, so its state holds the exit code 126 and the reason, permission denied. Restore the execute bit, meet the next code, 127, curl not found in an Alpine image, and add curl to the image. Two one-line containers show 139, a segmentation fault, and 137, a kill, and the rule behind them: a code above 128 is usually 128 plus the number of the signal that killed the process. Prove it with `bin/lab verify exit-codes`. The video reads the execute bit with the macOS form, `stat -f '%Sp %N' report/report.sh`; on Linux and WSL2 type `stat -c '%A %n' report/report.sh`.",
     sortOrder: 1,
     codeSnippets: [
       {
@@ -65,7 +65,7 @@ export const dockerTroubleshootingLessons = [
         code: "# Release 1.5: the visit report runs with every start.\nservices:\n  api:\n    environment:\n      CACHE_PORT: \"6379\"\n  report:\n    profiles: !reset []",
       },
       {
-        label: "Dockerfile",
+        label: "report/Dockerfile",
         language: "text",
         code: "# The visit report: one shell script on Alpine, with curl.\nFROM alpine:3.25.0\nRUN apk add --no-cache curl\nCOPY report.sh /app/report.sh\nENTRYPOINT [\"/app/report.sh\"]",
       },
@@ -102,7 +102,7 @@ export const dockerTroubleshootingLessons = [
         code: "# Release 1.6: the api preloads its product list, inside a memory limit.\nservices:\n  api:\n    environment:\n      WARMUP_MB: \"96\"\n    deploy:\n      resources:\n        limits:\n          memory: 192M",
       },
       {
-        label: "start.sh",
+        label: "api/start.sh",
         language: "bash",
         code: "#!/bin/sh\n# Start the api, and say so in the log first.\nset -e\necho \"starting the api, cache at $CACHE_HOST:$CACHE_PORT\"\nexec python /app/api.py",
       },
@@ -225,12 +225,12 @@ export const dockerTroubleshootingLessons = [
     sortOrder: 6,
     codeSnippets: [
       {
-        label: "Dockerfile",
+        label: "api/Dockerfile",
         language: "text",
         code: "# The shop's api on Debian, with curl for its health check.\nFROM python:3.13.18-slim-trixie\nRUN apt-get update \\\n && apt-get install -y --no-install-recommends curl \\\n && rm -rf /var/lib/apt/lists/*\nWORKDIR /app\nRUN useradd --uid 10001 --no-create-home shop && mkdir spool && chown 10001 . spool\nCOPY . .\nUSER 10001\nEXPOSE 8000\nENTRYPOINT [\"/app/start.sh\"]",
       },
       {
-        label: ".dockerignore",
+        label: "api/.dockerignore",
         language: "text",
         code: "testdata/",
       },
@@ -306,7 +306,7 @@ export async function seedDockerTroubleshootingCourse(prisma: PrismaClient) {
       title: "Docker Troubleshooting: Break It, Read It, Fix It",
       slug: DOCKER_TROUBLESHOOTING_COURSE_SLUG,
       description:
-        "Docker tells you why a container stopped, but it tells you in several places: a status column, the log of a container that already ended, the state that `docker inspect` keeps, and the project as Docker Compose reads it. This course reads them in a fixed order. Each of the eight lessons breaks a small shop app on purpose with `bin/lab break <scenario>`, reads the failure in the same order (status, logs, state, then the configuration), fixes the cause, and proves the fix with `bin/lab verify <scenario>`.\n\nEverything runs on your own machine, in Docker: a Compose project with a web front on nginx, an api in Python built from its own Dockerfile, a Redis cache, a report job on Alpine, and a local registry with a login. The starter repository, docker-practice-starter, builds and starts all of it with `bin/lab up`. No account, no cloud, no cost. The lessons use Docker Engine 29.5 with the containerd image store, Docker Compose 5.8 and buildx 0.39.\n\nSome fixes are decisions more than commands: which hardening to keep, which orphan container may go, when a memory limit is too low and when the program is the problem, and which address to fix when a pull times out. A final assessment and a hands-on lab with three faults at once close the course.\n\nThe narration is a synthetic voice made from the author's own voice.",
+        "Docker tells you why a container stopped, but it tells you in several places: a status column, the log of a container that already ended, the state that `docker inspect` keeps, and the project as Docker Compose reads it. This course reads them in a fixed order. Each of the eight lessons breaks a small shop app on purpose with `bin/lab break <scenario>`, reads every container failure in the same order (status, logs, state, then the configuration) and every failed deploy, build or pull from the errors it prints, fixes the cause, and proves the fix with `bin/lab verify <scenario>`.\n\nEverything runs on your own machine, in Docker: a Compose project with a web front on nginx, an api in Python built from its own Dockerfile, a Redis cache, a report job on Alpine, and a local registry with a login. The starter repository, docker-practice-starter, builds and starts all of it with `bin/lab up`. No account, no cloud, no cost. The lessons use Docker Engine 29.5 with the containerd image store, Docker Compose 5.8 and buildx 0.39.\n\nSome fixes are decisions more than commands: which hardening to keep, which orphan container may go, when a memory limit is too low and when the program is the problem, and which address to fix when a pull times out. A final assessment and a hands-on lab with three faults at once close the course.\n\nThe narration is a synthetic voice made from the author's own voice.",
       difficulty: "INTERMEDIATE",
       track: "FOUNDATIONS",
       status: "DRAFT",
@@ -325,8 +325,9 @@ export async function seedDockerTroubleshootingCourse(prisma: PrismaClient) {
         "Tell the three kinds of failed pulls apart, fix image names, and log in to a registry without the password on screen",
       ],
       prerequisites: [
-        "Docker with Docker Compose and buildx (Docker Desktop, Colima, or Docker Engine on Linux), with about 2 CPUs and 4 GB of memory for it",
-        "jq, curl and Python 3",
+        "Docker with Docker Compose 2.24 or newer and buildx (Docker Desktop, Colima, or Docker Engine on Linux), with about 2 CPUs and 4 GB of memory for it",
+        "The containerd image store turned on: the default on fresh installs of Docker Engine 29 and Docker Desktop, but an engine upgraded from an earlier version keeps the classic store. Lesson 4 builds one image for two CPUs, which the classic store cannot hold. `docker info -f '{{.DriverStatus}}'` shows io.containerd.snapshotter.v1 when the store is on",
+        "jq, curl and Python 3.7 or newer",
         "macOS, Linux or Windows with WSL2",
         "Basic Docker: run, ps, logs and compose up",
       ],
