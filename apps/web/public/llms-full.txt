@@ -74,7 +74,7 @@ You will learn to:
 - Tell an unfixed CVE from one the data cannot show, and record decisions in VEX and an ignore file that expires
 - Cut an image's findings with a build stage and a run stage and a small base pinned by digest
 - Write SPDX and CycloneDX SBOMs with Syft, and push BuildKit's SBOM and provenance with the image
-- Sign and verify an image and its SBOM with a cosign key pair, offline, and verify by digest
+- Sign and verify an image and its SBOM with a cosign key pair and no transparency log, and verify by digest
 - Pin GitHub Actions to commit SHAs, images to digests, and an agent's MCP servers to versions or digests
 
 ### OpenClaw: Your First AI Agent

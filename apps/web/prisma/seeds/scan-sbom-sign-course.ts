@@ -272,6 +272,7 @@ export async function seedScanSbomSignCourse(prisma: PrismaClient) {
         "About 8 GB of free disk for the two vulnerability databases, and the network to pull images",
         "macOS, Linux or Windows with WSL2; on macOS, unzip the starter repository under your home folder (Docker Desktop and Colima share it with Docker by default)",
         "Basic Docker: build, run, images, and a Dockerfile",
+        "Your counts will differ from the videos: they use vulnerability databases built on Dec 11, 2026, and `bin/lab up` downloads the current ones once, then keeps them frozen",
       ],
       estimatedDuration: 33,
     },
