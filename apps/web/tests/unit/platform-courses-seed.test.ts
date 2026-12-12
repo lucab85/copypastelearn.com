@@ -15,6 +15,7 @@ import { seedK8sTrafficCourse } from "../../prisma/seeds/k8s-traffic-course";
 import { seedK8sZeroDowntimeCourse } from "../../prisma/seeds/k8s-zero-downtime-course";
 import { seedDockerTroubleshootingCourse } from "../../prisma/seeds/docker-troubleshooting-course";
 import { seedHermesProductionCourse } from "../../prisma/seeds/hermes-production-course";
+import { seedScanSbomSignCourse } from "../../prisma/seeds/scan-sbom-sign-course";
 
 /**
  * The five courses of November 2026 and "Codex CLI for Engineers" (December 2026, seven lessons) are seeded as DRAFT.
@@ -59,6 +60,7 @@ const SEEDS = [
   { name: "k8s-zero-downtime", seed: seedK8sZeroDowntimeCourse, track: "AI_HOMELAB", count: 6 },
   { name: "docker-troubleshooting", seed: seedDockerTroubleshootingCourse, track: "FOUNDATIONS", count: 8 },
   { name: "hermes-production", seed: seedHermesProductionCourse, track: "AI_HOMELAB", count: 4 },
+  { name: "scan-sbom-sign", seed: seedScanSbomSignCourse, track: "FOUNDATIONS", count: 6 },
 ];
 
 describe.each(SEEDS)("$name course seed", ({ seed, track, count }) => {

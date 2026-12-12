@@ -15,6 +15,7 @@ import { seedK8sTrafficCourse } from "./seeds/k8s-traffic-course";
 import { seedK8sZeroDowntimeCourse } from "./seeds/k8s-zero-downtime-course";
 import { seedDockerTroubleshootingCourse } from "./seeds/docker-troubleshooting-course";
 import { seedHermesProductionCourse } from "./seeds/hermes-production-course";
+import { seedScanSbomSignCourse } from "./seeds/scan-sbom-sign-course";
 import { seedCatalogTracks } from "./seeds/catalog-tracks";
 
 const prisma = new PrismaClient();
@@ -1915,6 +1916,7 @@ async function main() {
   await seedK8sZeroDowntimeCourse(prisma);
   await seedDockerTroubleshootingCourse(prisma);
   await seedHermesProductionCourse(prisma);
+  await seedScanSbomSignCourse(prisma);
   await seedCatalogTracks(prisma);
 
   // Courses the seed creates as PUBLISHED get a publish date (their creation
