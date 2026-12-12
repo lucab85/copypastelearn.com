@@ -8,7 +8,7 @@ CopyPasteLearn offers structured video courses. Each course includes lessons, re
 
 ## Courses
 
-All 42 published courses. The first lesson of every course is free to watch without an account.
+All 43 published courses. The first lesson of every course is free to watch without an account.
 
 ### Multi-Tenant Kubernetes with Capsule and vCluster
 URL: https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster
@@ -313,6 +313,19 @@ You will learn to:
 - Roll out a setting read at start, and reload a mounted configuration without a restart
 - Run the checks before a cluster upgrade: kubeadm's plan, version skew, deprecated and removed APIs, budgets
 - Stop a CronJob's runs from overlapping, and give replicas one leader with a Lease
+
+### Hermes Agent in Production
+URL: https://www.copypastelearn.com/courses/hermes-agent-in-production
+Level: Intermediate
+
+Find out why a Hermes agent stops answering, run it on Kubernetes, give it fallbacks, and upgrade it with a backup you have restored, on your own machine with a local model.
+
+You will learn to:
+- Read Hermes' stale-stream messages and tell a provider problem from a Hermes problem with one direct request
+- Check the scheduler that runs the jobs, read a job's last error, and run it again now
+- Deploy the official Hermes image on Kubernetes with a Secret, a volume for its state, and health probes
+- Give the agent and its scheduled jobs a fallback provider, and watch for fallbacks and low memory
+- Back up Hermes with its own command, restore the backup the way Hermes requires, and upgrade by image tag
 
 ### Run Coding Agents in Production with goose and AGENTS.md
 URL: https://www.copypastelearn.com/courses/coding-agents-in-production-goose-agents-md
