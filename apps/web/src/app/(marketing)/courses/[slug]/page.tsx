@@ -401,6 +401,7 @@ export default async function CourseDetailPage({ params }: CourseDetailPageProps
                 title={`${course.title}: trailer`}
                 courseSlug={course.slug}
                 lessonSlug="trailer"
+                sizes="(min-width: 1400px) 880px, (min-width: 1024px) 66vw, 100vw"
               />
             </section>
           )}
