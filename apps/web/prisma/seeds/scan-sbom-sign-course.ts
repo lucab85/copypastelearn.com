@@ -38,6 +38,10 @@ export const scanSbomSignLessons = [
         url: "https://trivy.dev/docs/latest/scanner/vulnerability/",
       },
       {
+        title: "Trivy docs: installation",
+        url: "https://trivy.dev/docs/latest/getting-started/installation/",
+      },
+      {
         title: "Grype docs: installation",
         url: "https://oss.anchore.com/docs/installation/grype/",
       },
@@ -65,7 +69,7 @@ export const scanSbomSignLessons = [
       {
         label: "Commands of this lesson",
         language: "bash",
-        code: "jq -r '.Results[] | \"\\(.Type) \\(.Vulnerabilities | length)\"' reports/trivy.json\njq -r '.matches[].artifact.type' reports/grype.json | sort | uniq -c\ngrep -c '\"VulnerabilityID\": \"TEMP-' reports/trivy.json\njq -r '.Results[1].Vulnerabilities[].PkgName' reports/trivy.json | sort | uniq -c\ndocker run --rm webapp:1.0 find / -name bom.cdx.json -not -path '/proc/*'\njq -r '.matches[] | select(.artifact.type == \"binary\")\n  | \"\\(.artifact.name) \\(.artifact.version)\"' reports/grype.json | uniq -c\njq -c '.Results[0].Vulnerabilities[] | select(.VulnerabilityID == \"CVE-2026-88823\")\n  | [.PkgName, .Severity, .VendorSeverity]' reports/trivy.json | head -1\njq -c '.matches[] | select(.vulnerability.id == \"CVE-2026-88823\")\n  | [.artifact.name, .vulnerability.severity, .vulnerability.cvss[0].metrics.baseScore]' \\\n  reports/grype.json | head -1\nbin/trivy image --pkg-types os python:3.13.18-alpine3.25\nbin/grype python:3.13.18-alpine3.25 --only-notfixed\njq '.statements[0]' vex/webapp.openvex.json\nbin/trivy image --vex vex/webapp.openvex.json -f json -o reports/vex.json $IMG\ngrep -c '\"CVE-2026-148636\"' reports/trivy.json reports/vex.json\nbin/grype $IMG --vex vex/webapp.openvex.json -o json --file reports/vex-grype.json\njq -c '.ignoredMatches[] | [.vulnerability.id, .appliedIgnoreRules]' reports/vex-grype.json\nbin/trivy image --ignorefile .trivyignore.yaml -f json -o reports/ignored.json $IMG\ngrep -oE '\"CVE-2026-(88823|107493)\"' reports/ignored.json | sort | uniq -c\nbin/lab verify triage",
+        code: "IMG=$(docker image inspect -f '{{index .RepoDigests 0}}' webapp:1.0)\njq -r '.Results[] | \"\\(.Type) \\(.Vulnerabilities | length)\"' reports/trivy.json\njq -r '.matches[].artifact.type' reports/grype.json | sort | uniq -c\ngrep -c '\"VulnerabilityID\": \"TEMP-' reports/trivy.json\njq -r '.Results[1].Vulnerabilities[].PkgName' reports/trivy.json | sort | uniq -c\ndocker run --rm webapp:1.0 find / -name bom.cdx.json -not -path '/proc/*'\njq -r '.matches[] | select(.artifact.type == \"binary\")\n  | \"\\(.artifact.name) \\(.artifact.version)\"' reports/grype.json | uniq -c\njq -c '.Results[0].Vulnerabilities[] | select(.VulnerabilityID == \"CVE-2026-88823\")\n  | [.PkgName, .Severity, .VendorSeverity]' reports/trivy.json | head -1\njq -c '.matches[] | select(.vulnerability.id == \"CVE-2026-88823\")\n  | [.artifact.name, .vulnerability.severity, .vulnerability.cvss[0].metrics.baseScore]' \\\n  reports/grype.json | head -1\nbin/trivy image --pkg-types os python:3.13.18-alpine3.25\nbin/grype python:3.13.18-alpine3.25 --only-notfixed\njq '.statements[0]' vex/webapp.openvex.json\nbin/trivy image --vex vex/webapp.openvex.json -f json -o reports/vex.json $IMG\ngrep -c '\"CVE-2026-148636\"' reports/trivy.json reports/vex.json\nbin/grype $IMG --vex vex/webapp.openvex.json -o json --file reports/vex-grype.json\njq -c '.ignoredMatches[] | [.vulnerability.id, .appliedIgnoreRules]' reports/vex-grype.json\nbin/trivy image --ignorefile .trivyignore.yaml -f json -o reports/ignored.json $IMG\ngrep -oE '\"CVE-2026-(88823|107493)\"' reports/ignored.json | sort | uniq -c\nbin/lab verify triage",
       },
     ],
     resources: [
@@ -94,7 +98,7 @@ export const scanSbomSignLessons = [
   {
     title: "Fewer CVEs by design: multi-stage builds, minimal base images, pinning by digest",
     slug: "fewer-cves-by-design-multi-stage-builds-minimal-base-images-pinning-by-digest",
-    description: "`bin/lab start fewer-cves` builds webapp 1.0 and scans it. Rewrite its requirements with current versions, and its Dockerfile with a build stage and a run stage on Python's Alpine image, pinned by tag and digest, without pip and without root. Build webapp 2.0, compare the sizes, and scan it again by digest: from hundreds of findings to none in Trivy and nineteen in Grype, all in the base image. Run the app to see that it still answers, and prove it with `bin/lab verify fewer-cves`.",
+    description: "`bin/lab start fewer-cves` builds webapp 1.0 and scans it. Rewrite its requirements with current versions, and its Dockerfile with a build stage and a run stage on Python's Alpine image, pinned by tag and digest, without pip and without root. Build webapp 2.0, compare the sizes, and scan it again by digest: on the course's databases, from hundreds of findings to none in Trivy and nineteen in Grype, all in the base image. Run the app to see that it still answers, and prove it with `bin/lab verify fewer-cves`.",
     sortOrder: 2,
     codeSnippets: [
       {
@@ -263,13 +267,13 @@ export async function seedScanSbomSignCourse(prisma: PrismaClient) {
         "Pin GitHub Actions to commit SHAs, images to digests, and an agent's MCP servers to versions or digests",
       ],
       prerequisites: [
-        "Docker with buildx (Docker Desktop, Colima, or Docker Engine on Linux)",
+        "Docker with buildx and the containerd image store (Docker Desktop, Colima, or Docker Engine on Linux); the store is the default on fresh installs of Docker Desktop and Docker Engine 29 or later. Check: `docker info -f '{{ .DriverStatus }}'` prints `[[driver-type io.containerd.snapshotter.v1]]`",
         "jq, git, npm and Python 3",
         "About 8 GB of free disk for the two vulnerability databases, and the network to pull images",
-        "macOS, Linux or Windows with WSL2",
+        "macOS, Linux or Windows with WSL2; on macOS, unzip the starter repository under your home folder (Docker Desktop and Colima share it with Docker by default)",
         "Basic Docker: build, run, images, and a Dockerfile",
       ],
-      estimatedDuration: 32,
+      estimatedDuration: 33,
     },
   });
 
