@@ -59,6 +59,7 @@ const COVERS = [
   { slug: "deploy-without-downtime-on-kubernetes", file: "deploy-without-downtime-on-kubernetes-v2", track: "AI_HOMELAB", title: "Deploy Without Downtime on Kubernetes", command: "bin/load result" },
   { slug: "docker-troubleshooting", track: "FOUNDATIONS", title: "Docker Troubleshooting", command: "docker inspect -f '{{.State.ExitCode}}' shop-api-1" },
   { slug: "hermes-agent-in-production", track: "AI_HOMELAB", title: "Hermes Agent in Production", command: "kubectl rollout status deployment/hermes" },
+  { slug: "ship-containers-with-fewer-cves-scan-sbom-sign", track: "FOUNDATIONS", title: "Scan, SBOM, Sign", command: "cosign verify --key cosign.pub" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

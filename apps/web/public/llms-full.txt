@@ -8,7 +8,7 @@ CopyPasteLearn offers structured video courses. Each course includes lessons, re
 
 ## Courses
 
-All 43 published courses. The first lesson of every course is free to watch without an account.
+All 44 published courses. The first lesson of every course is free to watch without an account.
 
 ### Multi-Tenant Kubernetes with Capsule and vCluster
 URL: https://www.copypastelearn.com/courses/multi-tenant-kubernetes-capsule-vcluster
@@ -62,6 +62,20 @@ You will learn to:
 - Find the line ending that hides a script's interpreter, and build one image for arm64 and amd64
 - Read a failed Compose deploy, a missing network, a port held by another container and a name that does not resolve
 - Read the first error of a failed build, and tell the three kinds of failed pulls apart
+
+### Ship Containers With Fewer CVEs: Scan, SBOM, Sign
+URL: https://www.copypastelearn.com/courses/ship-containers-with-fewer-cves-scan-sbom-sign
+Level: Intermediate
+
+Scan one image with Trivy and Grype, explain every difference, cut the findings by design, describe the image in SBOMs, sign it, and pin everything you pull. The tools run as container images pinned by digest, with frozen vulnerability databases, on Docker on your own machine.
+
+You will learn to:
+- Run Trivy and Grype on one image digest and trace each gap between their reports
+- Tell an unfixed CVE from one the data cannot show, and record decisions in VEX and an ignore file that expires
+- Cut an image's findings with a build stage and a run stage and a small base pinned by digest
+- Write SPDX and CycloneDX SBOMs with Syft, and push BuildKit's SBOM and provenance with the image
+- Sign and verify an image and its SBOM with a cosign key pair, offline, and verify by digest
+- Pin GitHub Actions to commit SHAs, images to digests, and an agent's MCP servers to versions or digests
 
 ### OpenClaw: Your First AI Agent
 URL: https://www.copypastelearn.com/courses/openclaw-agent
